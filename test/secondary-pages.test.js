@@ -45,7 +45,7 @@ test('website client showcase links to three live sites with named notes', () =>
     for (const [slug, url] of [
         ['veronica-snacks', 'https://veronica-snacks.vercel.app/#top'],
         ['sky-printing', 'https://sky-printing.vercel.app/'],
-        ['fairbairn-consult', 'https://fairbairn-consult.vercel.app/']
+        ['fairbairn-consult', 'https://www.financial-advisor.co.za/']
     ]) {
         assert.ok(html.includes(`href="${url}"`), url);
         assert.ok(html.includes(`images/client-sites/${slug}.png`), slug);

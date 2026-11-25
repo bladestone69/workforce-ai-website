@@ -53,12 +53,15 @@ test('studio game cards and project pages share image-led presentation', () => {
     assert.match(games, /<h3>PopItUp<\/h3>/);
     assert.equal(fs.existsSync(path.join(root, 'images/studio/popitup-background.png')), true);
     assert.equal((games.match(/class="game-card-art"/g) || []).length, 3);
-    for (const page of ['world-war-toonz.html', 'monster-match.html', 'emoji-match.html', 'drift-protocol.html']) {
+    for (const page of ['world-war-toonz.html', 'emoji-match.html', 'drift-protocol.html']) {
         const html = fs.readFileSync(path.join(root, page), 'utf8');
         assert.match(html, /class="game-project-overlay"/);
         assert.match(html, /class="game-project-art/);
         assert.match(html, /work\.html#/);
     }
+    const monster = fs.readFileSync(path.join(root, 'monster-match.html'), 'utf8');
+    assert.match(monster, /<figure class="portfolio-image"><img src="images\/studio\/portfolio\/monster-match\.jpg"/);
+    assert.match(monster, /href="work\.html#prototypes"/);
 });
 
 test('Projects catalogue routes owned work, demos and services to their relevant pages', () => {
