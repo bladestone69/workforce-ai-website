@@ -46,3 +46,13 @@ test('only public test signup links point to the club; fallback and game feedbac
  assert.match(drift,/data-drift-start/);
  assert.match(drift,/drift-project\.js/);
 });
+
+test('homepage has a single music spotlight immediately after EarlyLearn and links to the live artist site',()=>{
+ const home=read('index.html');
+ assert.match(home,/<section class="bf-home"[\s\S]*?<\/section>\s*<section class="earlylearn-teaser"[\s\S]*?<\/section>\s*<section class="section bladestone-home"/);
+ const spot=home.split('aria-labelledby="bladestone-home-title"')[1].split('</section>')[0];
+ assert.match(spot,/<h2 id="bladestone-home-title">Bladestone: Music for Every World<\/h2>/);
+ assert.match(spot,/href="https:\/\/bladestone\.app\/">Listen on Bladestone/);
+ assert.doesNotMatch(spot,/buy|order|licensed|download|stream free/);
+ assert.equal((home.match(/href="https:\/\/bladestone\.app\//g)??[]).length,1);
+});
