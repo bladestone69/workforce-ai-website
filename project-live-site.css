@@ -1,5 +1,5 @@
 /* Live work uses the portfolio cards, with a decorative music treatment. */
-.project-live-grid { grid-template-columns: minmax(0, 28rem); }
+.project-live-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); max-width: 56rem; }
 .project-live-grid .project-live-card { border-top: 3px solid #83d7d7; }
 .project-live-card:focus-visible { outline: 2px solid #91eced; outline-offset: 4px; }
 .project-live-art {
@@ -15,3 +15,9 @@
 .project-live-art i:nth-child(2),.project-live-art i:nth-child(6) { height: 2rem; background: #92cbe7; }
 .project-live-art i:nth-child(3),.project-live-art i:nth-child(5) { height: 2.85rem; background: #a2c5ef; }
 .project-live-art i:nth-child(4) { height: 3.65rem; background: #d0c2f5; }
+
+.project-live-grid .project-earlylearn-card { border-top-color: #ffc88c; }
+.project-earlylearn-art { background: radial-gradient(ellipse at 52% 45%, #4f3e53 0, #332c49 58%, #22233d 98%); gap: .75rem; }
+.project-earlylearn-art i { display: block; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: #ffc88c; }
+.project-earlylearn-art i:nth-child(2) { width: 1.85rem; height: 1.85rem; border-radius: .4rem; transform: rotate(15deg); background: #aedfbd; }
+.project-earlylearn-art i:nth-child(3) { width: 1.55rem; height: 1.55rem; border-radius: 50% 50% .25rem .25rem; transform: rotate(-12deg); background: #ddc1ff; }
