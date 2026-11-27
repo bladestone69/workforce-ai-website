@@ -5,13 +5,20 @@ import test from 'node:test';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('homepage placement adds one teaser without changing any existing public content or tracking',()=>{
  const home=read('index.html').replaceAll('\r\n','\n');
- const teaser=/        <section class="section earlylearn-teaser"[\s\S]+?<\/section>\n\n/;
+ const teaser=/        <section class="earlylearn-teaser"[\s\S]+?<\/section>\n\n/;
  assert.match(home,teaser);
  assert.equal((home.match(/id="earlylearn-news"/g)??[]).length,1);
  assert.match(home,/id="contact-form"/);
  assert.ok(home.includes("spriteforge/promo.js"));
  assert.match(home,/Explore Games in Progress/);
- assert.match(home,/href="earlylearn-launch\.html">Read the EarlyLearn launch story/);
+ assert.match(home,/href="earlylearn-launch\.html">See the Launch Special/);
+ assert.match(home,/<section class="bf-home"[\s\S]*?<\/section>\s*<section class="earlylearn-teaser"/);
+ const feature=home.match(teaser)[0];
+ assert.match(feature,/>LAUNCH SPECIAL</);
+ assert.match(feature,/>R49<\/strong> <span>once-off at launch/);
+ assert.match(feature,/Android edition not on sale yet/);
+ assert.match(feature,/href="https:\/\/earlylearn\.fun\/play">Play free browser games/);
+ assert.doesNotMatch(feature,/Buy now|checkout|\.apk/i);
 });
 test('story preserves the supplied artwork, uses honest launch terms, and only sends visitors to the approved free browser path',()=>{
  const source=read('earlylearn-launch.html'), bytes=readFileSync(new URL('../images/studio/earlylearn/launch-poster.png',import.meta.url));
