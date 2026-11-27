@@ -1,0 +1,17 @@
+/* Live work uses the portfolio cards, with a decorative music treatment. */
+.project-live-grid { grid-template-columns: minmax(0, 28rem); }
+.project-live-grid .project-live-card { border-top: 3px solid #83d7d7; }
+.project-live-card:focus-visible { outline: 2px solid #91eced; outline-offset: 4px; }
+.project-live-art {
+    min-height: 7rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.32rem, 2vw, .62rem);
+    background: radial-gradient(ellipse at 52% 48%, #244a60 0, #172a3e 54%, #102031 98%);
+}
+.project-live-art i { display: block; width: clamp(.24rem, 1.6vw, .48rem); height: 1.2rem; border-radius: 1rem; background: #a5e4e8; }
+.project-live-art i:nth-child(2),.project-live-art i:nth-child(6) { height: 2rem; background: #92cbe7; }
+.project-live-art i:nth-child(3),.project-live-art i:nth-child(5) { height: 2.85rem; background: #a2c5ef; }
+.project-live-art i:nth-child(4) { height: 3.65rem; background: #d0c2f5; }
