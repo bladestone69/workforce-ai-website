@@ -1,0 +1,834 @@
+/* Neon preview layer. Loaded after the existing stylesheets. */
+
+:root {
+    --neon-bg: #050714;
+    --neon-bg-2: #0a1024;
+    --neon-text: #f4f7ff;
+    --neon-soft: #d7e2f8;
+    --neon-cyan: #5ef6ff;
+    --neon-pink: #ff4fd8;
+    --neon-violet: #9b6bff;
+    --text: #f4f7ff;
+    --text-soft: #d7e2f8;
+    --text-muted: #c9d6ee;
+    --bg: #050714;
+    --neon-header-h: 92px;
+}
+
+html {
+    background: var(--neon-bg);
+}
+
+body {
+    color: var(--neon-text);
+    background-color: var(--neon-bg);
+    background-image:
+        radial-gradient(circle, rgba(186, 220, 255, 0.45) 1px, transparent 1.4px),
+        radial-gradient(ellipse 80% 50% at 12% -10%, rgba(0, 174, 255, 0.34), transparent 55%),
+        radial-gradient(ellipse 70% 46% at 92% 0%, rgba(255, 45, 170, 0.28), transparent 52%),
+        radial-gradient(ellipse 60% 40% at 50% 110%, rgba(0, 255, 240, 0.12), transparent 50%),
+        linear-gradient(180deg, #050714 0%, #070b1c 42%, #04060f 100%);
+    background-size: 46px 46px, auto, auto, auto, auto;
+    background-attachment: fixed;
+    overflow-x: clip;
+}
+
+.star-field {
+    display: none;
+}
+
+.site-header,
+.site-header.is-scrolled,
+.site-header.menu-active {
+    background: rgba(5, 7, 20, 0.92);
+    border-bottom: 1px solid rgba(120, 190, 255, 0.22);
+    backdrop-filter: blur(16px);
+}
+
+.nav-shell {
+    min-height: var(--neon-header-h);
+    gap: 1rem;
+}
+
+.brand,
+.neon-brand {
+    width: auto;
+    height: auto;
+    max-width: min(62vw, 280px);
+}
+
+.neon-logo {
+    display: block;
+    width: min(280px, 58vw);
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.nav-link {
+    color: #e7eefc;
+    font-weight: 650;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+    color: #ffffff;
+}
+
+.nav-link[aria-current="page"] {
+    text-decoration: none;
+    box-shadow: inset 0 -2px 0 var(--neon-cyan);
+}
+
+.nav-cta,
+a.nav-cta {
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(100deg, #ff3ea5 0%, #b14dff 55%, #7a4dff 100%);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(255, 60, 180, 0.72), 0 0 32px rgba(120, 70, 255, 0.38);
+}
+
+.nav-cta:hover,
+a.nav-cta:hover {
+    background: linear-gradient(100deg, #ff6ab8 0%, #c47bff 100%);
+    color: #ffffff;
+}
+
+h1, h2, h3, h4 {
+    color: #f7f9ff;
+}
+
+p, li, label, figcaption, small {
+    color: var(--neon-soft);
+}
+
+small, .form-note, figcaption, .ns-price-note, .ns-services-disclaimer, .el-home-note {
+    color: #d5e2f7;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+:focus-visible {
+    outline: 3px solid #7ef0ff;
+    outline-offset: 3px;
+}
+
+.neon-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 2.2rem 0 3.5rem;
+}
+
+.neon-floor {
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    bottom: -28%;
+    height: 52%;
+    background-image:
+        linear-gradient(rgba(90, 190, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90, 190, 255, 0.28) 1px, transparent 1px);
+    background-size: 52px 52px;
+    transform: perspective(480px) rotateX(62deg);
+    mask-image: linear-gradient(transparent, #000 24%, #000 72%, transparent);
+    pointer-events: none;
+}
+
+.neon-streak {
+    position: absolute;
+    height: 120px;
+    border-radius: 999px;
+    filter: blur(10px);
+    opacity: 0.72;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(70, 220, 255, 0.85), rgba(255, 60, 190, 0.8), transparent);
+}
+
+.neon-streak-a {
+    width: min(78%, 820px);
+    left: -6%;
+    top: 18%;
+    transform: rotate(-12deg);
+}
+
+.neon-streak-b {
+    width: min(64%, 640px);
+    right: -8%;
+    bottom: 18%;
+    transform: rotate(16deg);
+    background: linear-gradient(90deg, transparent, rgba(150, 80, 255, 0.8), rgba(0, 230, 255, 0.75), transparent);
+}
+
+.neon-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+.neon-kicker {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    color: #bfefff;
+    font-size: 0.82rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.neon-display {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+}
+
+.neon-display .line-cyan {
+    display: inline;
+    color: #8af4ff;
+}
+
+.neon-display .line-pink {
+    color: #ff4fd8;
+}
+
+.neon-display .line-two {
+    display: block;
+    color: #d7c6ff;
+}
+
+@supports (background-clip: text) {
+    .neon-display .line-cyan,
+    .neon-display .line-two,
+    .neon-gradient-title {
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .neon-display .line-cyan {
+        background-image: linear-gradient(100deg, #5ef6ff 0%, #c4b6ff 78%);
+    }
+
+    .neon-display .line-two {
+        background-image: linear-gradient(100deg, #7af6ff 8%, #e3c8ff 88%);
+    }
+}
+
+.neon-sub {
+    max-width: 38rem;
+    margin: 1rem 0 1.3rem;
+    color: #e7eefc;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.neon-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.neon-btn {
+    min-height: 52px;
+    min-width: min(100%, 240px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.4rem;
+    border-radius: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.neon-btn-cyan {
+    background: linear-gradient(180deg, #7af8ff, #1ad4ef);
+    color: #041018;
+    box-shadow: 0 0 18px rgba(40, 230, 255, 0.72);
+}
+
+.neon-btn-cyan:hover {
+    color: #041018;
+}
+
+.neon-btn-pink {
+    background: transparent;
+    color: #ffe4f8;
+    border: 2px solid #ff4fd0;
+    box-shadow: 0 0 16px rgba(255, 70, 190, 0.45);
+}
+
+.neon-btn-pink:hover {
+    color: #ffffff;
+    background: rgba(255, 79, 208, 0.12);
+}
+
+.neon-btn-fill {
+    background: linear-gradient(100deg, #ff3ea5, #c43dff);
+    color: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 16px rgba(255, 60, 180, 0.55);
+}
+
+.neon-btn-fill:hover {
+    color: #ffffff;
+}
+
+.neon-stage {
+    position: relative;
+    min-height: 460px;
+}
+
+.neon-ring {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: min(92%, 430px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: linear-gradient(130deg, #5ef6ff, #8d5cff 45%, #ff4fd8);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    box-shadow: 0 0 28px rgba(170, 80, 255, 0.55);
+}
+
+.neon-device {
+    position: absolute;
+    overflow: hidden;
+    background: #090d18;
+    border: 3px solid rgba(170, 230, 255, 0.85);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 22px rgba(80, 190, 255, 0.35);
+}
+
+.neon-device img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.neon-phone {
+    width: 34%;
+    max-width: 180px;
+    aspect-ratio: 9 / 17;
+    right: 48%;
+    top: 6%;
+    z-index: 2;
+    border-radius: 26px;
+    transform: rotate(-8deg);
+}
+
+.neon-tablet {
+    width: 58%;
+    max-width: 320px;
+    aspect-ratio: 4 / 3;
+    right: 2%;
+    top: 24%;
+    border-radius: 22px;
+    transform: rotate(7deg);
+}
+
+.neon-section {
+    position: relative;
+    padding: 2.4rem 0;
+}
+
+.neon-gradient-title {
+    margin: 0 0 0.4rem;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    color: #ff8ae4;
+}
+
+.neon-gradient-title.cyan-pink {
+    color: #8af4ff;
+}
+
+@supports (background-clip: text) {
+    .neon-gradient-title,
+    .neon-gradient-title.cyan-pink {
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .neon-gradient-title {
+        background-image: linear-gradient(100deg, #ff7ae4, #8af6ff);
+    }
+
+    .neon-gradient-title.cyan-pink {
+        background-image: linear-gradient(100deg, #8af6ff, #ff8ad8);
+    }
+}
+
+.neon-lead {
+    max-width: 46rem;
+    margin: 0 0 1.2rem;
+    color: #e7eefc;
+    font-size: 1.05rem;
+}
+
+.neon-banner {
+    margin: 0 0 1rem;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(120, 210, 255, 0.35);
+    box-shadow: 0 0 24px rgba(80, 140, 255, 0.25);
+}
+
+.neon-banner img,
+.neon-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.neon-edu-grid,
+.neon-game-grid,
+.neon-projects,
+.neon-build {
+    display: grid;
+    gap: 1rem;
+}
+
+.neon-shot {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(140, 190, 255, 0.28);
+    background: #070b18;
+}
+
+.neon-shot figcaption {
+    padding: 0.7rem 0.85rem 0.9rem;
+}
+
+.neon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border-radius: 18px;
+    background: rgba(7, 10, 24, 0.88);
+}
+
+.neon-card h3 {
+    margin: 0.2rem 0 0;
+    font-size: 1.45rem;
+}
+
+.neon-card p {
+    margin: 0;
+}
+
+.neon-card-media,
+.neon-ph {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.neon-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.neon-ph {
+    display: grid;
+    place-items: center;
+    color: #f4f7ff;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+}
+
+.neon-ph-violet {
+    background: radial-gradient(circle at 30% 20%, #6d4bff, #140824 62%);
+    box-shadow: inset 0 0 0 1px rgba(180, 140, 255, 0.4);
+}
+
+.neon-tag {
+    align-self: flex-start;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+}
+
+.neon-card .neon-btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+.tone-pink {
+    border: 2px solid #ff4fd8;
+    box-shadow: 0 0 18px rgba(255, 70, 200, 0.35);
+}
+
+.tone-pink .neon-tag,
+.tone-pink .neon-btn-fill {
+    background: #ff3ea5;
+    color: #1a0412;
+}
+
+.tone-violet {
+    border: 2px solid #a06bff;
+    box-shadow: 0 0 18px rgba(150, 90, 255, 0.38);
+}
+
+.tone-violet .neon-tag,
+.tone-violet .neon-btn-fill {
+    background: #8b5cff;
+    color: #140820;
+}
+
+.tone-cyan {
+    border: 2px solid #3ee7ff;
+    box-shadow: 0 0 18px rgba(40, 220, 255, 0.32);
+}
+
+.tone-cyan .neon-tag,
+.tone-cyan .neon-btn-fill {
+    background: #1ad4ef;
+    color: #041018;
+}
+
+.neon-build-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 1.15rem 1rem 1.2rem;
+    border-radius: 18px;
+    background: rgba(6, 10, 22, 0.9);
+    border: 2px solid rgba(120, 210, 255, 0.55);
+    box-shadow: 0 0 16px rgba(80, 160, 255, 0.22);
+}
+
+.neon-build-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.neon-build-card p {
+    margin: 0;
+    flex: 1;
+}
+
+.neon-icon {
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+}
+
+.neon-icon svg {
+    width: 68px;
+    height: 68px;
+}
+
+.neon-more {
+    color: #8ef6ff;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.neon-more:hover {
+    color: #ffffff;
+}
+
+.neon-quote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.15rem;
+    border-radius: 18px;
+    background: rgba(6, 8, 20, 0.92);
+    border: 2px solid transparent;
+    background-image: linear-gradient(#070a16, #070a16), linear-gradient(100deg, #5ef6ff, #ff4fd8);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 22px rgba(160, 80, 255, 0.28);
+}
+
+.neon-quote h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.neon-games-logo {
+    width: min(100%, 280px);
+    height: auto;
+    margin: 0 0 1rem;
+}
+
+picture,
+.neon-banner,
+.neon-shot,
+.neon-games-logo,
+.neon-card-media {
+    max-width: 100%;
+}
+
+picture {
+    display: block;
+}
+
+.neon-games-logo img {
+    width: 100%;
+    height: auto;
+}
+
+.neon-optional {
+    outline: 1px dashed transparent;
+}
+
+.service-card,
+.ns-services-card,
+.work-card,
+.process-step,
+.principle,
+.game-wip-card,
+.contact-panel,
+.cta-band,
+.ns-proof-row a,
+.project-live-card {
+    background: rgba(8, 12, 28, 0.88);
+    border-color: rgba(120, 200, 255, 0.32);
+}
+
+.button-primary {
+    background: linear-gradient(180deg, #6ef6ff, #18c8e6);
+    color: #041018;
+    box-shadow: 0 0 16px rgba(40, 220, 255, 0.35);
+}
+
+.button-primary:hover {
+    background: #b8fbff;
+    color: #041018;
+}
+
+.field-control {
+    background: #0c1328;
+    color: #f4f7ff;
+    border: 1px solid rgba(130, 200, 255, 0.45);
+}
+
+.field-group label,
+.contact-copy p,
+.contact-direct {
+    color: #e7eefc;
+}
+
+.form-note a,
+.footer-links a,
+.northstar-text-link {
+    color: #b7f6ff;
+}
+
+.site-footer {
+    border-top: 1px solid rgba(120, 190, 255, 0.22);
+    background: rgba(4, 6, 16, 0.92);
+}
+
+.el-home-card {
+    background: #0c1022 !important;
+    color: #f4f7ff !important;
+    border: 2px solid #ff4fd8 !important;
+    box-shadow: 0 0 22px rgba(255, 70, 190, 0.28);
+}
+
+.el-home-card h2,
+.el-home-card p,
+.el-home-card .el-home-lead,
+.el-home-card .el-home-price,
+.el-home-note {
+    color: #f4f7ff !important;
+}
+
+.el-home-badge {
+    background: transparent;
+    color: #ffd6f6;
+    border-color: #ff4fd8;
+}
+
+.el-home-preview {
+    color: #d7e8ff !important;
+}
+
+.el-home-button {
+    background: #ff3ea5;
+    border-color: #ff3ea5;
+    color: #1a0412 !important;
+}
+
+.earlylearn-teaser {
+    background: transparent;
+}
+
+.bladestone-home-card,
+.bf-home-inner {
+    background: #0c1224;
+    border-color: rgba(130, 190, 255, 0.4);
+}
+
+.neon-secondary {
+    padding-top: 0.5rem;
+}
+
+.neon-secondary .section-heading h2,
+.neon-note-label {
+    color: #d7e2f8;
+}
+
+.earlylearn-story {
+    background: #070b18;
+    color: #f4f7ff;
+}
+
+.earlylearn-story .el-mast,
+.earlylearn-story .el-footer {
+    background: #070b18;
+    color: #f4f7ff;
+    border-color: rgba(120, 190, 255, 0.28);
+}
+
+.earlylearn-story .el-kicker {
+    color: #9be7ff;
+}
+
+.earlylearn-story .el-head p:not(.el-kicker),
+.earlylearn-story .el-details p:not(.el-kicker),
+.earlylearn-story figcaption {
+    color: #d7e2f8;
+}
+
+.earlylearn-story .el-details section {
+    background: #10182c;
+    color: #f4f7ff;
+    border-color: rgba(120, 200, 255, 0.35);
+}
+
+.earlylearn-story .el-details .el-special {
+    background: #161028;
+    border-color: #ff4fd8;
+}
+
+.earlylearn-story .el-price strong {
+    color: #f4f7ff;
+}
+
+.earlylearn-story .el-brand .neon-logo {
+    width: 210px;
+    height: auto;
+}
+
+.earlylearn-story .el-button {
+    background: linear-gradient(180deg, #6ef6ff, #18c8e6);
+    color: #041018 !important;
+}
+
+@media (min-width: 768px) {
+    .neon-edu-grid,
+    .neon-game-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .neon-span {
+        grid-column: 1 / -1;
+    }
+
+    .neon-projects,
+    .neon-build {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .neon-hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+}
+
+@media (min-width: 1100px) {
+    :root {
+        --neon-header-h: 104px;
+    }
+
+    .neon-logo {
+        width: min(320px, 34vw);
+    }
+
+    .neon-projects {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .neon-build {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        background: #07091a;
+        backdrop-filter: none;
+    }
+
+    .nav-links.is-open {
+        position: fixed;
+        top: var(--neon-header-h);
+        right: 0;
+        left: 0;
+        z-index: 40;
+        display: flex;
+        background: #07091a;
+        box-shadow: 0 22px 40px rgba(0, 0, 0, 0.72);
+    }
+
+    .nav-cta {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .neon-stage {
+        min-height: 390px;
+    }
+
+    .neon-phone {
+        width: 38%;
+    }
+
+    .brand,
+    .neon-brand {
+        max-width: min(68vw, 230px);
+    }
+
+    .neon-logo {
+        width: min(210px, 62vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .neon-streak,
+    .button,
+    .nav-cta,
+    .neon-btn {
+        transition: none;
+        animation: none;
+    }
+
+    .button:hover,
+    .neon-btn:hover {
+        transform: none;
+    }
+}
