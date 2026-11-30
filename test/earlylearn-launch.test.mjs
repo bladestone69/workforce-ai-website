@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
+const product='https://earlylearn.fun/game-packs/earlylearn-collection';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('homepage placement adds one teaser without changing any existing public content or tracking',()=>{
  const home=read('index.html').replaceAll('\r\n','\n');
@@ -15,20 +16,23 @@ test('homepage placement adds one teaser without changing any existing public co
  assert.match(home,/<section class="bf-home"[\s\S]*?<\/section>\s*<section class="earlylearn-teaser"/);
  const feature=home.match(teaser)[0];
  assert.match(feature,/>LAUNCH SPECIAL</);
- assert.match(feature,/>R49<\/strong> <span>once-off at launch/);
- assert.match(feature,/Android edition not on sale yet/);
+ assert.match(feature,/>R49<\/strong> <span>once-off for the Android pack/);
+ assert.match(feature,/Buy and download the Android edition through Gumroad/);
+ assert.match(feature,new RegExp('href="'+product+'"' + '>Buy the Android pack for R49'));
+ assert.doesNotMatch(feature,/not on sale yet|purchase details will follow/i);
  assert.match(feature,/href="https:\/\/earlylearn\.fun\/play">Play free browser games/);
  assert.doesNotMatch(feature,/Buy now|checkout|\.apk/i);
 });
-test('story preserves the supplied artwork, uses honest launch terms, and only sends visitors to the approved free browser path',()=>{
+test('story preserves the supplied artwork, offers the verified Android collection and free browser games',()=>{
  const source=read('earlylearn-launch.html'), bytes=readFileSync(new URL('../images/studio/earlylearn/launch-poster.png',import.meta.url));
  assert.equal(createHash('sha256').update(bytes).digest('hex'),'200f7a12bb5427419f51f426bdb5d25aff6b5e825d408c67dbffc67733a1fa31');
  assert.match(source,/rel="canonical" href="https:\/\/www\.lockdownstudios\.com\/earlylearn-launch"/);
  assert.match(source,/property="og:image"[^>]+launch-poster\.png/);
  assert.match(source,/img src="images\/studio\/earlylearn\/launch-poster\.png" alt="[^"]+" width="720" height="720"/);
  assert.match(source,/Nine games in one Android app/);
- assert.match(source,/R49<\/strong> once-off at launch/);
- assert.match(source,/not on sale yet; purchase details will follow/);
- assert.deepEqual([...source.matchAll(/<a[^>]+href="(https:\/\/[^"]+)"/g)].map(x=>x[1]),['https://earlylearn.fun/play']);
+ assert.match(source,/R49<\/strong> once-off for the Android pack/);
+ assert.doesNotMatch(source,/planned opening|not on sale yet|purchase details will follow/i);
+ assert.match(source,new RegExp('href="'+product+'"' + '>Buy the Android pack for R49'));
+ assert.deepEqual([...source.matchAll(/<a[^>]+href="(https:\/\/[^"]+)"/g)].map(x=>x[1]),['https://earlylearn.fun/play',product]);
  assert.doesNotMatch(source,/<form|<script|<iframe|checkout|\.apk|Buy now|limited time/i);
 });
