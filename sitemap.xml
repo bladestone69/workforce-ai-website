@@ -11,6 +11,8 @@
   <url><loc>https://www.lockdownstudios.com/about</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.lockdownstudios.com/world-war-toonz</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.lockdownstudios.com/emoji-match</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.lockdownstudios.com/emoji-match-privacy</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://www.lockdownstudios.com/emoji-match-terms</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
   <url><loc>https://www.lockdownstudios.com/monster-match</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.lockdownstudios.com/3d-models</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.lockdownstudios.com/drift-protocol</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>

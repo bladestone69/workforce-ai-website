@@ -204,8 +204,8 @@ const isCallback = contactParams.get('enquiry') === 'call';
 const requestedOffer = contactParams.get('offer');
 const activeOffer = requestedOffer === 'luna-launch' && requestedService === 'Luna'
     ? 'luna-launch'
-    : requestedOffer === 'black-friday' && requestedService === 'Website' &&
-      document.documentElement.classList.contains('black-friday-active') ? 'black-friday' : '';
+    : requestedOffer === 'year-end' && requestedService === 'Website' &&
+      document.documentElement.classList.contains('year-end-active') ? 'year-end' : '';
 const contactForm = document.getElementById('contact-form');
 const serviceSelect = document.getElementById('contact-service');
 const formStatus = document.getElementById('contact-form-status');
@@ -216,7 +216,7 @@ const contactPhoneNote = document.querySelector('[data-call-required]');
 const contactEmail = document.getElementById('contact-email');
 const contactMessage = document.getElementById('contact-message');
 const websitePackage = document.getElementById('contact-package');
-const isNovemberQuote = activeOffer === 'black-friday' && !isCallback;
+const isYearEndQuote = activeOffer === 'year-end' && !isCallback;
 
 function setContactCopy(eyebrow, heading, intro, button) {
     document.querySelector('#contact .contact-copy .eyebrow').textContent = eyebrow;
@@ -249,12 +249,12 @@ if (contactForm && isCallback) {
     document.getElementById('contact-call-time').disabled = false;
     setContactCopy(
         'Request a call', 'Let’s talk about your project.',
-        activeOffer === 'black-friday'
-            ? 'Ask us about the November website offer. Leave your name and number for a free 15-minute call.'
+        activeOffer === 'year-end'
+            ? 'Ask us about the year-end website offer. Leave your name and number for a free 15-minute call.'
             : 'Leave your name and number for a free 15-minute call.',
         'Request My Call'
     );
-} else if (contactForm && isNovemberQuote) {
+} else if (contactForm && isYearEndQuote) {
     document.getElementById('contact-package-group').hidden = false;
     websitePackage.disabled = false;
     serviceSelect.closest('.field-group').hidden = true;
@@ -262,9 +262,9 @@ if (contactForm && isCallback) {
     contactMessage.placeholder = 'Share your website URL or tell us what you need (optional).';
     contactForm.querySelector('label[for="contact-message"]').textContent = 'Anything we should know? (optional)';
     setContactCopy(
-        'November website offer', 'Get a quote for your website.',
-        'Improvements from R1,500. The offer runs until 30 November 2026 for new clients; we’ll confirm your price once we know the scope.',
-        'Request My November Quote'
+        'Year-end website offer', 'Get a quote for your website.',
+        'Improvements from R1,500. The offer runs until 31 December 2026 for new clients; we’ll confirm your price once we know the scope.',
+        'Request My Year-End Quote'
     );
 } else if (contactForm && activeOffer === 'luna-launch') {
     serviceSelect.closest('.field-group').hidden = true;
@@ -280,7 +280,7 @@ restoreContactDefaults();
 
 document.querySelectorAll('[data-enquiry-service]').forEach(link => {
     link.addEventListener('click', () => {
-        if (serviceSelect && !isCallback && !isNovemberQuote && !activeOffer) {
+        if (serviceSelect && !isCallback && !isYearEndQuote && !activeOffer) {
             serviceSelect.value = link.dataset.enquiryService || '';
         }
     });
@@ -381,7 +381,7 @@ contactForm?.addEventListener('submit', async event => {
             showFormStatus(
                 payload.enquiryType === 'call'
                     ? 'Thank you. Your call request has been emailed to the studio.'
-                    : isNovemberQuote ? 'Thank you. Your November quote request has been emailed to the studio.'
+                    : isYearEndQuote ? 'Thank you. Your year-end quote request has been emailed to the studio.'
                     : activeOffer === 'luna-launch' ? 'Thank you. Your Luna enquiry has been emailed to the studio.'
                     : 'Thank you. Your project enquiry has been emailed to the studio.',
                 'success'

@@ -54,12 +54,12 @@ export const createLeadHandler = (store = put, notify = sendLeadNotification) =>
     }
     const isCall = lead.enquiryType === 'call';
     const requestedOffer = cleanString(req.body?.offer, 40);
-    const isNovember = requestedOffer === 'black-friday' && lead.service === 'Website' &&
+    const isYearEnd = requestedOffer === 'year-end' && lead.service === 'Website' &&
         ['project', 'call'].includes(lead.enquiryType);
     const isLuna = requestedOffer === 'luna-launch' && lead.service === 'Luna' && lead.enquiryType === 'project';
-    const isNovemberQuote = isNovember && !isCall;
-    if (isNovember || isLuna) lead.offer = requestedOffer;
-    if (isNovemberQuote) {
+    const isYearEndQuote = isYearEnd && !isCall;
+    if (isYearEnd || isLuna) lead.offer = requestedOffer;
+    if (isYearEndQuote) {
         const packageId = cleanString(req.body?.websitePackage, 30);
         if (!WEBSITE_PACKAGES.has(packageId)) {
             return res.status(400).json({ error: 'Select a website option or choose Not sure yet' });
@@ -71,7 +71,7 @@ export const createLeadHandler = (store = put, notify = sendLeadNotification) =>
         lead.contactPreference = 'Phone call';
         if (!lead.name) return res.status(400).json({ error: 'Name is required for a callback' });
         if (!lead.service) lead.service = 'Other';
-    } else if (!lead.name || !lead.email || (!isNovemberQuote && !lead.message) || !lead.service) {
+    } else if (!lead.name || !lead.email || (!isYearEndQuote && !lead.message) || !lead.service) {
         return res.status(400).json({ error: 'Name, email, service, and project details are required' });
     }
     if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {

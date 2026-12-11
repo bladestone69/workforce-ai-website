@@ -1,5 +1,5 @@
-// Set to false to disable the 2026 website offer on every page immediately.
-const BLACK_FRIDAY_ENABLED = true;
+// Set to false to disable the 2026 year-end website offer on every page immediately.
+const YEAR_END_ENABLED = true;
 
 const johannesburgDate = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Africa/Johannesburg',
@@ -8,6 +8,6 @@ const johannesburgDate = new Intl.DateTimeFormat('en-GB', {
 const datePart = name => johannesburgDate.find(part => part.type === name)?.value || '';
 const today = `${datePart('year')}-${datePart('month')}-${datePart('day')}`;
 
-if (BLACK_FRIDAY_ENABLED && today >= '2026-11-01' && today <= '2026-11-30') {
-    document.documentElement.classList.add('black-friday-active');
+if (YEAR_END_ENABLED && today >= '2026-12-01' && today <= '2026-12-31') {
+    document.documentElement.classList.add('year-end-active');
 }

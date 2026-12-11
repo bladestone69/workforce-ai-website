@@ -143,8 +143,8 @@ test('campaign enquiry storage and studio notification work with minimal fields'
         await handler(req, res);
         return res;
     }
-    const call = { name: 'QA Callback', phone: '0123456789', service: 'Website', enquiryType: 'call', offer: 'black-friday' };
-    const quote = { name: 'QA Quote', email: 'qa@example.com', service: 'Website', offer: 'black-friday', websitePackage: 'starter' };
+    const call = { name: 'QA Callback', phone: '0123456789', service: 'Website', enquiryType: 'call', offer: 'year-end' };
+    const quote = { name: 'QA Quote', email: 'qa@example.com', service: 'Website', offer: 'year-end', websitePackage: 'starter' };
     const luna = { name: 'QA Luna', email: 'qa@example.com', service: 'Luna', offer: 'luna-launch', message: 'Demo enquiry' };
 
     for (const payload of [call, quote, luna]) {

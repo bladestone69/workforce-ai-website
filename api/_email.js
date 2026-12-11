@@ -20,7 +20,7 @@ export function createLeadMessage(lead, reference) {
     const isCallRequest = lead.enquiryType === 'call';
     const isTestingSignup = lead.enquiryType === 'testing';
     const isSpriteForge = lead.enquiryType === 'spriteforge';
-    const offer = lead.offer === 'black-friday' ? 'November website offer' :
+    const offer = lead.offer === 'year-end' ? 'Year-end website offer' :
         lead.offer === 'luna-launch' ? 'Luna launch special' : '';
     const subject = isSpriteForge ? 'SpriteForge pre-order list signup' : isCallRequest
         ? `${offer ? `${offer} callback` : 'Call request'} from ${lead.name}`

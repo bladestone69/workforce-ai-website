@@ -571,6 +571,11 @@ body:has(.studio-assistants) .site-footer { padding-bottom: max(4.5rem, calc(3.7
 .game-project-overlay .button-secondary { background: rgba(6,22,31,.55); color: #fff; border-color: rgba(255,255,255,.55); }
 .game-project-art--drift::after { background: linear-gradient(90deg,rgba(3,20,30,.95),rgba(3,20,30,.38) 70%),linear-gradient(0deg,rgba(2,13,22,.55),transparent 40%); }
 .game-project-art--drift>img { object-position: center; }
+.emoji-legal-panel { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.emoji-legal-panel h2 { margin: .5rem 0; }
+.emoji-legal-panel p { max-width: 56ch; margin: 0; }
+.emoji-legal-links { display: flex; flex-wrap: wrap; gap: .75rem; flex: none; }
+@media(max-width:760px){.emoji-legal-panel{align-items:flex-start;flex-direction:column}.emoji-legal-links{width:100%}.emoji-legal-links .button{flex:1 1 180px;text-align:center}}
 @media(max-width:700px){.game-project-art{min-height:500px}.game-project-art::after{background:linear-gradient(0deg,rgba(4,14,22,.95),rgba(4,14,22,.25) 95%)}.game-project-overlay{justify-content:flex-end}.game-project-overlay h1{font-size:clamp(2.75rem,11vw,4.5rem)}}
 @media(prefers-reduced-motion:reduce){.service-games .ns-proof-row a,.service-games .ns-proof-row img,.game-wip-card{transition:none}}
 
@@ -963,10 +968,10 @@ body:has(.studio-assistants) .site-footer { padding-bottom: max(4.5rem, calc(3.7
 @media(max-width:540px){.asset-preview-grid { gap: .55rem; }.asset-preview-tile strong { font-size: .94rem; }.asset-preview-tile span,.asset-preview-tile strong,.asset-preview-tile small { margin-inline: .65rem; }.asset-preview-foot { align-items: flex-start; flex-direction: column; }.studio-game-gallery-grid { grid-template-columns: 1fr; }.studio-game-gallery-grid figure:last-child { grid-column: auto; }.studio-game-gallery-grid--portrait img { height: 390px; }.asset-preview-dialog { padding: .7rem; }.asset-preview-dialog figure img { height: min(55dvh,520px); }}
 @media(prefers-reduced-motion:reduce){.button-primary,.button-secondary{transition:none}.button-primary:hover,.button-primary:focus-visible,.button-secondary:hover,.button-secondary:focus-visible{transform:none}}
 
-/* November 2026 website offer: hidden by default, enabled by black-friday.js. */
-[data-black-friday] { display: none !important; }
-.black-friday-active [data-black-friday] { display: block !important; }
-.black-friday-active .northstar-price-band { display: none; }
+/* November 2026 website offer: hidden by default, enabled by year-end.js. */
+[data-year-end] { display: none !important; }
+.year-end-active [data-year-end] { display: block !important; }
+.year-end-active .northstar-price-band { display: none; }
 .bf-home { position: relative; z-index: 2; margin-top: -2.4rem; padding: 0 0 clamp(1.2rem,2.5vw,2rem); background: transparent; }
 .bf-home-inner { display: grid; grid-template-columns: minmax(260px,.42fr) 1fr; align-items: stretch; padding: 0; border: 1px solid rgba(111,232,228,.6); box-shadow: 0 22px 60px rgba(0,0,0,.35); background: #0b2630; overflow: hidden; }
 .bf-home-visual,.bf-offer-visual { position: relative; min-height: 270px; overflow: hidden; background: #0b2630; }
@@ -1018,7 +1023,7 @@ body:has(.studio-assistants) .site-footer { padding-bottom: max(4.5rem, calc(3.7
 @media (max-width: 850px) { .bf-home-inner,.bf-offer-header { grid-template-columns: 1fr; min-height: 0; background-image: none; } .bf-home-art { min-height: clamp(170px,50vw,300px); background: #06131c url("images/black-friday-banner-art-2026.png") left center / cover no-repeat; } .bf-home-inner .bf-home-copy,.bf-offer-header .bf-home-copy { background: #071c26; padding: 1.2rem; } .bf-home h2,.bf-offer .bf-offer-header h2 { font-size: clamp(1.5rem,5vw,2rem); } }
 
 /* The campaign takes the Website hero preview slot while the offer is active. */
-.black-friday-active .website-hero-preview { display: none; }
+.year-end-active .website-hero-preview { display: block; }
 .website-bf-preview {
   position: relative; min-width: 0; min-height: 360px; overflow: hidden;
   border: 1px solid rgba(112,231,225,.55);
@@ -1028,3 +1033,24 @@ body:has(.studio-assistants) .site-footer { padding-bottom: max(4.5rem, calc(3.7
 }
 .website-bf-preview:hover,.website-bf-preview:focus-visible { border-color: #ff937e; box-shadow: 0 0 0 3px rgba(255,128,105,.25),0 18px 45px rgba(0,0,0,.28); }
 @media (max-width: 900px) { .website-bf-preview { min-height: clamp(260px,55vw,390px); } }
+
+/* Year-end artwork stays intact beside real, selectable offer copy. */
+.bf-home-inner,.bf-offer-header {
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  min-height: 0;
+  background: #071722;
+}
+.bf-home-art {
+  aspect-ratio: 1;
+  background: #06131c url("images/year-end-websites-2026.jpg") center / contain no-repeat;
+}
+.bf-home-inner .bf-home-copy,.bf-offer-header .bf-home-copy {
+  background: radial-gradient(circle at 95% 5%,rgba(87,226,220,.16),transparent 50%),#071c26;
+  padding: clamp(1.25rem,3vw,2.8rem);
+}
+.bf-offer-header { margin-bottom: 1.4rem; }
+@media (max-width: 850px) {
+  .bf-home-inner,.bf-offer-header { grid-template-columns: 1fr; }
+  .bf-home-art { width: 100%; max-height: 540px; }
+  .bf-home-inner .bf-home-copy,.bf-offer-header .bf-home-copy { padding: 1.25rem; }
+}
