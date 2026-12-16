@@ -31,6 +31,12 @@
             ]
         },
         {
+            "source": "/",
+            "headers": [
+                { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=(self), payment=(), usb=()" }
+            ]
+        },
+        {
             "source": "/eve{/}?",
             "headers": [
                 { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=(self), payment=(), usb=()" },

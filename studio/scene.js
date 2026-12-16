@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {buildPerformance} from './performance.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 // A dark studio reflected in the metallic shells. Narrow area lights keep the visor black.
@@ -101,6 +102,7 @@ export async function mountWorld(){
   const player=new T.AnimationMixer(actorRoot);
   player.clipAction(actor.animations[0]).play();
   player.setTime(0);
+  const perform=buildPerformance(actorRoot,T);
   const head=actorRoot.getObjectByName('mixamorigHead');
   const island=new T.Group();
   island.position.set(-.443,.925,.24);island.rotation.x=.20;
@@ -196,6 +198,12 @@ export async function mountWorld(){
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.75,Math.sqrt(2050000/(w*h))));
     renderer.setSize(w,h,false);
     const s=stage.getBoundingClientRect(),a=area.getBoundingClientRect();
+    const talk=document.querySelector('#face-talk');
+    Object.assign(talk.style,{
+      left:(a.left-s.left+w*(.5+(-.03-cx-.266)/width))+'px',
+      top:(a.top-s.top+h*(.5+(cy-1.24)/height))+'px',
+      width: w*.532/width+'px', height:h*.50/height+'px'
+    });
     Object.assign(spin.style,{
       left:(a.left-s.left+w*(.5+(-.438-cx-.146)/width))+'px',
       top:(a.top-s.top+h*(.5+(cy-.925-.16)/height))+'px',
@@ -224,6 +232,7 @@ export async function mountWorld(){
       head.rotateX(look.y*.093);
       head.rotateZ(pulse*.067);
     }
+    perform(dt,t);
     for(let i=0;i<eyes.length;i++){
       const m=eyeLights[i];
       eyes[i].getWorldPosition(m.position);

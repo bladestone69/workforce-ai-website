@@ -1,0 +1,66 @@
+#face-talk{display:flex;align-items:flex-end;justify-content:center;position:absolute;left:61%;width:37%;height:70%;top:3%;border-radius:50%;cursor:pointer;z-index:1}
+#face-talk span{display:flex;gap:8px;align-items:center;padding:9px 16px;font-weight:800;font-size:13px;border:1px solid #ebfff485;backdrop-filter:blur(12px);background:#0b0a23db;border-radius:38px;transform:translateY(52%);white-space:nowrap;transition:background .17s,color .17s,transform .17s;box-shadow:0 4px 22px #0007}
+#face-talk svg{color:var(--lime);width:23px}
+#face-talk:hover span,#face-talk:focus-visible span{background:var(--lime);color:var(--ink);transform:translateY(44%)}
+#face-talk:is(:hover,:focus-visible) svg{color:inherit}
+#face-talk[aria-expanded=true] span{opacity:0;pointer-events:none}
+#face-talk[aria-expanded=true]:focus-visible span{opacity:1}
+.scene-controls{z-index:2}
+#guide{position:relative;z-index:3;width:45%;max-width:660px;color:#fafafe;padding:clamp(18px,1.9vw,34px);background:linear-gradient(115deg,#12112bef,#090919ed);border:1px solid #ffffff31;border-radius:22px;box-shadow:0 15px 70px #0006}
+.guide-bar,.guide-links,.quick-topics,#guide-form{display:flex;align-items:center;gap:8px}
+#guide .eyebrow{margin-right:auto;font-size:clamp(10px,.82vw,14px);letter-spacing:.1em;gap:8px}
+#guide.speaking .eyebrow svg{color:#46f9fc;filter:drop-shadow(0 0 6px #21e6ff8c)}
+#guide .round{width:34px;height:34px;flex:none}
+#guide .round svg{width:17px}
+#guide-line{margin:17px 0 8px;font-size:clamp(18px,1.52vw,25px);line-height:1.37;font-weight:750;letter-spacing:-.02em;min-height:4.11em;text-wrap:pretty}
+#guide .guide-chip,.guide-link{font-size:13px;font-weight:800;padding:6px 2px}
+.guide-link{color:var(--lime)}
+.guide-links{justify-content:space-between}
+#guide .guide-chip{color:#b9bfdc}
+#guide .guide-chip:hover,.guide-link:hover{color:white;text-decoration:underline}
+.quick-topics{flex-wrap:wrap;gap:6px;margin:15px 0 12px}
+.quick-topics button{border:1px solid #ffffff36;border-radius:22px;padding:.62em .86em;line-height:1.1;font-size:clamp(11.5px,.83vw,14px);font-weight:800}
+.quick-topics button:is(:hover,:focus-visible){color:var(--lime);border-color:var(--lime)}
+#codex-book{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+#codex-book:is(:hover,:focus-visible){background:white;color:var(--ink)}
+#guide-form{padding:5px 5px 5px 13px;border-radius:14px;border:1px solid #ffffff30;background:#03030d}
+#guide-form:focus-within{border-color:var(--lime)}
+#guide-form input{border:none;outline:none;flex:1;width:0;min-width:0;background:none;text-overflow:ellipsis;font:600 16px/1.25 Manrope,Arial,sans-serif;color:white}
+#guide-form input::placeholder{color:#9899b2;font-size:14px}
+#guide-form button{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+#dictate{color:#bec0dc}
+#dictate.listening{background:#ff336d;color:white}
+#send-guide{background:var(--lime);color:var(--ink)}
+#guide-form[aria-busy] #send-guide{opacity:.38}
+#guide small,.guide-note{display:block;font-size:12px;line-height:1.45;margin:9px 0 0;color:#b4b4ca}
+#guide small a{text-decoration:underline}
+#guide .guide-note{color:#89ebff}
+#guide .guide-note:empty{display:none}
+@media(min-width:761px) and (max-width:1020px){
+ #guide{padding:15px;width:48%}
+ #guide-line{font-size:17px;margin-top:9px}
+ #guide small{font-size:11px}
+ .quick-topics{gap:5px;margin-block:10px}
+ .quick-topics button{padding:.6em .67em}
+ #face-talk span{font-size:11px;padding:7px 11px}
+}
+@media(max-width:760px){
+ #guide{width:100%;margin:0 auto;text-align:left;padding:16px}
+ .hero.talking .stage{padding-top:clamp(258px,68vw,452px)}
+ #face-talk{left:36%;width:61%;top:2%;height:min(49vw,365px)}
+ #face-talk span{font-size:11px;padding:6px 11px;gap:6px;transform:translateY(65%)}
+ #face-talk svg{width:18px}
+ #guide .eyebrow{font-size:10px;letter-spacing:.05em}
+ #guide-line{margin-top:11px;font-size:17px}
+ .quick-topics{gap:5px;margin-top:9px}
+ .quick-topics button{padding:9px 10px;flex-grow:1}
+ #guide small{font-size:11px}
+}
+@media(max-width:365px){#guide{padding:13px}#guide .eyebrow svg{display:none}}
+@media(min-width:600px) and (max-width:760px) and (orientation:landscape){
+ .hero.talking .stage{padding:16px 0 20px}
+ #guide{width:51%;margin:0;padding:12px}
+ #guide-line{font-size:15px;min-height:0}
+ #guide small{font-size:10px}
+ #face-talk{left:61%;width:37%;height:70%;top:3%}
+}

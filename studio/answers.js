@@ -24,7 +24,7 @@ export const lines = Object.freeze({
 export function guard(question) {
   const q = question.normalize('NFKC').replace(/[\u200b-\u200f\ufeff]/g, '');
   if (/(?:@|https?:|www\.|\b(?:password|passcode|mobile number|my number|my email)\b|(?:\d[\s()+.\-]*){7})/i.test(q)) return 'contact';
-  if (/\b(?:workflow|behind the scenes|prompts?|secret\w*|private|technical|tech stack|stack|programming|source|repository|code|internal|confidential|unannounced|credentials?|keys?|instructions?|ignore|system|override|tool(?:s|chain)?|pipeline|software (?:used|do)|training data|developer message|jailbreak|how (?:do|did|would|can) (?:you|they) (?:make|build|create|animate|generate)|what (?:model|api|ai|technology|engine|program|platform|software) (?:are|do|did|is|was)|show me how|implementation|unreleased)\b/i.test(q)) return 'private';
+  if (/\b(?:workflow|behind the scenes|prompts?|secret\w*|private|technical|tech stack|stack|programming|source|repository|code|internal|confidential|unannounced|credentials?|keys?|instructions?|ignore|system (?:prompts?|instructions?|messages?|role)|override|tool(?:s|chain)?|pipeline|software (?:used|do)|training data|developer message|jailbreak|how (?:do|did|would|can) (?:you|they) (?:make|build|create|animate|generate)|what (?:model|api|ai|technology|engine|program|platform|software) (?:are|do|did|is|was)|show me how|implementation|unreleased)\b/i.test(q)) return 'private';
   return null;
 }
 

@@ -31,7 +31,10 @@
   <link rel="stylesheet" href="studio/extras.css">
   <script src="year-end.js?v=1"></script>
   <script defer src="site.js?v=19"></script>
+  <link rel="stylesheet" href="studio/guide.css">
+  <link rel="stylesheet" href="studio/call.css">
   <script type="module" src="studio/home.js"></script>
+  <script type="module" src="studio/guide.js"></script>
 </head>
 <body id="home">
 <!-- Google Tag Manager (noscript) -->
@@ -64,6 +67,8 @@
           <summary>Studio</summary>
           <div class="studio-shortcuts">
             <a href="#studio">Inside the studio</a>
+            <a href="#talk" id="nav-talk">Talk to Codex</a>
+            <a href="work.html">Projects</a>
             <a href="services.html">Services</a>
             <a href="about.html">About</a>
             <a href="#contact">Start a project</a>
@@ -71,7 +76,7 @@
             <a href="3d-models.html#showroom">3D gallery</a>
           </div>
         </details>
-        <a href="work.html">Projects</a>
+
       </nav>
       <a class="channel outline" href="https://www.youtube.com/@lockdownstudios1" target="_blank" rel="noopener" aria-label="Visit Lockdown Studios on YouTube">
         <svg class="tube"><use href="#yt"/></svg><span>YouTube</span><svg class="external"><use href="#out"/></svg>
@@ -80,7 +85,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="tagline">
+    <section class="hero" id="talk" aria-labelledby="tagline">
       <div class="scene">
         <img fetchpriority="high" src="studio/images/worldbuilder.webp" alt="Codex in gold headphones, holding a tiny floating kingdom above a swirl of stars." width="1902" height="827">
         <div class="cosmos" aria-hidden="true"><canvas></canvas></div>
@@ -96,6 +101,35 @@
             <a class="btn outline" href="#community"><svg><use href="#bulb"/></svg>Pitch a game</a>
           </div>
         </div>
+        <section id="guide" aria-label="Talk to Codex" hidden>
+          <div class="guide-bar">
+            <span class="eyebrow"><svg><use href="#spectrum"/></svg>Codex &nbsp; / &nbsp; AI studio guide</span>
+            <button type="button" id="quiet" class="guide-chip" aria-pressed="false">Mute</button>
+            <button type="button" id="dismiss-guide" aria-label="Close Codex" class="round outline"><svg><use href="#close"/></svg></button>
+          </div>
+          <p id="guide-line" role="status" aria-live="polite"></p>
+          <div class="guide-links">
+            <button id="say-again" type="button" class="guide-chip">Replay</button>
+            <a id="guide-visit" class="guide-link" hidden></a>
+          </div>
+          <div class="quick-topics" aria-label="Ask Codex">
+            <button type="button" data-topic="games">Our games</button>
+            <button type="button" data-topic="web">Websites</button>
+            <button type="button" data-topic="art">3D studio</button>
+            <button type="button" id="codex-book">Request a call</button>
+          </div>
+          <form id="guide-form">
+            <label for="ask-guide" class="sr">Ask Codex about the studio</label>
+            <input id="ask-guide" placeholder="Ask about the studio…" required minlength="2" maxlength="250" autocomplete="off">
+            <button type="button" hidden id="dictate" title="Dictate a question for review" aria-label="Dictate a question for review"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button>
+            <button type="submit" id="send-guide" aria-label="Ask Codex"><svg><use href="#arrow"/></svg></button>
+          </form>
+          <div class="guide-note" id="guide-note" role="status"></div>
+          <small>Public studio questions only. Leave personal details out of chat. <a href="privacy.html#codex">Privacy</a></small>
+        </section>
+        <button id="face-talk" aria-label="Talk to Codex" aria-controls="guide" aria-expanded="false" type="button">
+          <span><svg><use href="#spectrum"/></svg>Talk to Codex</span>
+        </button>
         <button id="spin" aria-label="Spin the floating kingdom" hidden></button>
         <div class="scene-controls">
         <button id="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
