@@ -1,0 +1,524 @@
+/* Shared, script-independent Lockdown shell for product, help and legal pages. */
+@font-face {
+  font-family: Anton;
+  src: url("./fonts/anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("./fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink: #070710;
+  --lime: #d1ff36;
+  --muted: #b5b6ca;
+  --line: #ffffff26;
+  --paper: #fafafe;
+  --bar: clamp(72px, 5.8vw, 94px);
+  --wrap: min(88%, 1560px);
+  --display: Anton, Impact, sans-serif;
+  --sans: Manrope, Arial, sans-serif;
+  background: var(--ink);
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--bar) + 18px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, body.earlylearn-story, body.eve-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: radial-gradient(ellipse min(84vw, 84rem) 46rem at 85% 0, #1c123d 0%, transparent 75%), var(--ink);
+  color: var(--paper);
+  font: 540 clamp(1rem, 1.13vw, 1.2rem)/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: auto; }
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; }
+button, input { font: inherit; }
+a { color: inherit; text-underline-offset: .22em; }
+a, button, summary { touch-action: manipulation; }
+body :focus-visible, body.earlylearn-story :focus-visible { outline: 3px solid #8cf7ff; outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--ink); }
+h1, h2, .ls-brand, .earlylearn-story h1, .earlylearn-story h2, .eve-room h1 {
+  font: 400 1em/1.08 var(--display);
+  letter-spacing: 0;
+  color: var(--paper);
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: .26em 0 .34em;
+}
+h1 em, .ls-brand em { color: var(--lime); font-style: normal; }
+h2 { font-size: clamp(2.35rem, 4.2vw, 4.4rem); }
+p { color: #d4d4e4; text-wrap: pretty; }
+.kicker, .eve-intro, .el-kicker, .game-legal :is(.eyebrow, .studio, header strong) {
+  color: var(--lime);
+  letter-spacing: .15em;
+  font: 800 clamp(.72rem, .86vw, .88rem)/1.48 var(--sans);
+  text-transform: uppercase;
+  margin: 0;
+}
+.ls-skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ls-skip:focus, .earlylearn-story .ls-skip:focus {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  background: var(--lime);
+  color: var(--ink);
+  padding: .7rem;
+  z-index: 25;
+}
+.ls-mast {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #05050ff5;
+  border-bottom: 1px solid #ffffff14;
+  backdrop-filter: blur(18px);
+}
+.ls-bar, .ls-row, .ls-bar nav, .ls-row nav, .ls-brand {
+  display: flex;
+  align-items: center;
+}
+.ls-bar, .ls-row {
+  width: var(--wrap);
+  margin-inline: auto;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.ls-bar { min-height: var(--bar); }
+.ls-bar a, .ls-row a { text-decoration: none; }
+.ls-brand {
+  margin: 0;
+  gap: .42em;
+  font-size: clamp(1.3rem, 1.82vw, 2rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ls-brand img {
+  display: block;
+  width: clamp(44px, 3.9vw, 70px);
+  height: auto;
+  transform: rotate(-3deg);
+  transition: transform .32s ease;
+}
+.ls-brand:hover img { transform: rotate(8deg) scale(1.05); }
+.ls-bar nav {
+  color: #d6d6e4;
+  gap: clamp(1.1rem, 2.2vw, 2.75rem);
+  font-size: clamp(.875rem, 1.04vw, 1.125rem);
+  font-weight: 750;
+}
+.ls-bar nav a, .ls-row nav a { display: inline-flex; min-height: 44px; align-items: center; }
+.ls-bar nav a:hover, .ls-row a:not(.ls-brand):hover, main a:not(.ls-action, .el-button, .pill):hover { color: var(--lime); }
+.ls-action, .ls-quiet, .earlylearn-story .el-button, .forge-page .pill, #eve-call, #sf-signup button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .64em;
+  width: fit-content;
+  min-height: 3.5em;
+  border: 1px solid transparent;
+  border-radius: .78em;
+  padding: .85em 1.45em;
+  color: #090d06;
+  background: var(--lime);
+  font: 800 clamp(.9rem, 1.04vw, 1.125rem)/1.3 var(--sans);
+  text-align: center;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.ls-quiet {
+  background: #0d0e1966;
+  color: var(--paper);
+  border: 1px solid #ffffff50;
+}
+.earlylearn-story .ls-action, .earlylearn-story .el-button { color: #090d06 !important; }
+.ls-action:hover, .earlylearn-story .el-button:hover, .forge-page .pill:hover, #eve-call:enabled:hover, #sf-signup button:enabled:hover {
+  transform: translateY(-2px);
+  background: #e1ff7e;
+}
+.ls-bar .ls-action {
+  min-height: 44px;
+  border-radius: 5em;
+  padding: .7em 1.22em;
+  white-space: nowrap;
+  font-size: clamp(.875rem, 1.02vw, 1.1rem);
+}
+.ls-action span { font: bold 1.14em/1 Arial, sans-serif; }
+.ls-menu { display: none; }
+.ls-end {
+  background: #070710d9;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.ls-row {
+  padding-block: 1.8rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 620;
+}
+.ls-row .ls-brand, .earlylearn-story .ls-row .ls-brand { font-size: 1.33rem; color: var(--paper); }
+.ls-row img { width: 43px; }
+.ls-row nav { flex-wrap: wrap; gap: 0 clamp(1.2rem, 1.8vw, 2rem); }
+.ls-row > a:last-child { overflow-wrap: anywhere; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; margin-top: 1.7rem; }
+
+/* Policies deliberately have no scripts, analytics, embeds or external fonts. */
+.game-legal {
+  width: min(var(--wrap), 48rem);
+  padding: clamp(2.5rem, 6vw, 6.25rem) 0 5rem;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.12vw, 1.1rem);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.game-legal h1 { font-size: clamp(2.65rem, 5.8vw, 5rem); }
+.game-legal :is(.legal-date, .date, header p) {
+  margin: 1.3rem 0 2rem;
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .96rem;
+  color: var(--muted);
+}
+.game-legal p { margin: 1em 0; }
+.game-legal h2 {
+  margin-top: 2.1rem;
+  color: #fcfcff;
+  font: 800 clamp(1.25rem, 1.6vw, 1.5rem)/1.3 var(--sans);
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.game-legal h2 + p { margin-top: .55rem; }
+.game-legal a, .eve-room a, #eve-transcript summary { color: #8cf7ff; }
+.game-legal :is(.eyebrow, .studio) a { color: inherit; }
+.game-legal footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  color: var(--muted);
+}
+.game-legal #deletion:target { color: var(--lime); }
+
+/* Lost in the same world visitors enter on the homepage. */
+.missing-world {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1880px);
+  margin-inline: auto;
+  min-height: min(43.5vw, 816px);
+  display: grid;
+  align-items: center;
+}
+.missing-hero {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(transparent, black 8%, black 88%, transparent);
+}
+.missing-copy {
+  width: var(--wrap);
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+  margin-inline: auto;
+}
+.missing-copy h1 { font-size: min(4.52vw, 5.3rem); }
+.missing-copy p:not(.kicker) { max-width: min(37vw, 24em); font-size: clamp(1rem, 1.35vw, 1.5rem); }
+
+/* Eve's artwork is decorative. Only eve.js can request microphone access. */
+body.eve-page {
+  background: radial-gradient(ellipse at 72% 44%, #241151 0, transparent 47%), var(--ink);
+}
+.eve-room {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  width: min(var(--wrap), 80rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 8rem) 0;
+}
+.eve-copy { min-width: 0; overflow-wrap: anywhere; }
+.eve-room h1 { font-size: clamp(3rem, 7.3vw, 7.5rem); }
+.eve-summary { margin-block: 0; color: #d4d4e4; }
+.eve-disclosure { margin: 1.75rem 0 1.2rem; font-size: .95rem; color: #c9c6d9; }
+#eve-call {
+  min-width: 12rem;
+  min-height: 54px;
+  gap: .7em;
+}
+#eve-call::before {
+  content: "";
+  width: 1.14em;
+  height: 1.24em;
+  background: currentColor;
+  clip-path: polygon(0 35%, 12% 35%, 12% 65%, 0 65%, 0 35%, 22% 35%, 22% 18%, 34% 18%, 34% 82%, 22% 82%, 22% 35%, 44% 35%, 44% 0, 56% 0, 56% 100%, 44% 100%, 44% 35%, 66% 35%, 66% 12%, 78% 12%, 78% 88%, 66% 88%, 66% 35%, 88% 35%, 88% 26%, 100% 26%, 100% 74%, 88% 74%, 88% 35%);
+}
+#eve-status { color: var(--muted); font-size: .94rem; }
+#eve-transcript { border-color: var(--line); }
+#eve-messages { font-size: .95rem; }
+#eve-messages strong { color: var(--lime); }
+.eve-alternatives { margin: 1.25rem 0 0; }
+.eve-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78%;
+  max-width: 30rem;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 45% 51%, #040712 12%, #0c092c 51%, transparent 72%),
+    conic-gradient(from 140deg, #7efaff, #5960ff, #f065ff, #7f4aff, #7efaff);
+  box-shadow:
+    inset -1px 1px 10px #fff9,
+    inset 0 0 2rem #3c58ffbf,
+    0 0 1rem #4d70ff8a, 0 0 6rem #7044ff80;
+}
+.eve-orb::before, .eve-orb::after {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  border: 1px solid #7efaff80;
+  border-right-color: #f065ffed;
+  border-radius: 49% 51% 43% 57% / 53% 58% 42% 47%;
+  animation: eve-orbit 16s linear infinite;
+}
+.eve-orb::after {
+  border-color: #ba6affc4 transparent #53a0ffe3 #47c9ffc2;
+  border-radius: 45% 55% 56% 44% / 52% 45% 55% 48%;
+  animation: eve-orbit 12s reverse linear infinite;
+}
+.eve-orb svg { width: 73%; height: auto; filter: drop-shadow(0 0 14px #9d92ff); }
+@keyframes eve-orbit { to { transform: rotate(1turn); } }
+
+/* EarlyLearn keeps its illustrated launch artwork and both purchase paths. */
+body.earlylearn-story {
+  --el-ink: var(--paper);
+  --el-muted: #d4d4e4;
+  --el-line: var(--line);
+}
+.el-shell { width: min(var(--wrap), 78rem); }
+.el-head { padding-block: clamp(2.5rem, 6vw, 6rem) clamp(2rem, 5vw, 4.75rem); }
+.earlylearn-story h1 { font-size: clamp(3.6rem, 7.1vw, 7rem); }
+.el-head p.el-deck { margin-block: .75em .5em; font-size: clamp(1.32rem, 2.1vw, 1.9rem); letter-spacing: -.025em; }
+.earlylearn-story .el-head .el-deck { color: white; }
+.el-head figure { position: relative; }
+.el-head img { box-shadow: 0 1rem 5rem #492f7240; }
+.el-head figcaption { color: var(--muted); }
+.el-head .el-button { margin-top: .5rem; }
+.el-details { gap: clamp(1rem, 2vw, 2rem); padding-bottom: clamp(3rem, 6vw, 6.5rem); }
+.el-details section, .el-details .el-special {
+  border-radius: 1.3rem;
+  padding: clamp(1.4rem, 3vw, 3rem);
+  background: #0e0e1d;
+}
+.el-details .el-special { background: radial-gradient(ellipse at 100% 0, #2c2251, #10101d 90%); }
+.el-details section:last-child { border-color: #9762f267; }
+.el-details section > p:last-child { margin-bottom: 0; }
+.el-details .el-price strong { color: var(--lime); font: 400 2.25em/1.1 var(--display); }
+.earlylearn-story .el-details h2 { font-size: clamp(1.9rem, 2.88vw, 3.2rem); }
+
+/* SpriteForge preserves the storyboard, tour and native signup form. */
+.forge-page main { width: min(var(--wrap), 78rem); margin-inline: auto; }
+.forge-page .hero { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: 4%; padding-block: clamp(2.5rem, 5.4vw, 5.5rem); }
+.forge-copy { min-width: 0; }
+.forge-wordmark { display: flex; align-items: center; gap: .48em; letter-spacing: -.04em; font-weight: 800; margin: 0 0 1.35rem; font-size: clamp(1.3rem, 1.78vw, 1.75rem); }
+.forge-wordmark span { background: var(--lime); color: #16151f; border-radius: .5em .5em .15em .5em; padding: .02em .35em; }
+.forge-page h1 { font-size: min(5.65vw, 5.6rem); }
+.forge-page .hero p { max-width: 54ch; margin-bottom: 0; }
+.forge-page .hero-actions { font-weight: 740; }
+.forge-page .hero-actions a:not(.pill) { min-height: 44px; display: inline-flex; align-items: center; font-size: .95rem; }
+.forge-image { display: block; width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; object-position: 47% 50%; border-radius: 1.5rem; border: 1px solid var(--line); box-shadow: 0 0 6rem #7c45f71f; }
+.forge-page main > figure { margin: 0 0 clamp(3rem, 5vw, 5rem); }
+.forge-page main > figure svg { width: 100%; height: auto; display: block; border-radius: 1.15rem; background: #e8d8ee; }
+.forge-page figcaption { font-size: .92rem; color: var(--muted); margin: .62rem 0 0; }
+.forge-page h3 { font-size: clamp(1.2rem, 1.9vw, 1.5rem); margin: 0; line-height: 1.28; letter-spacing: -.025em; }
+.forge-page article p, .forge-page .song p, .forge-page .faq p { margin: .52em 0 0; }
+.forge-page .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.1rem; }
+.strip article { padding-top: 1.2rem; border-top: 2px solid #a98dff; }
+.strip article:nth-child(2) { border-color: #7efaff; }
+.strip article:nth-child(3) { border-color: var(--lime); }
+.forge-page :is(.song, .offer) {
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  margin-block: clamp(3rem, 6vw, 6rem);
+  background: radial-gradient(ellipse at 100% 0, #34205e 0, transparent 85%), #120d22;
+  color: var(--paper);
+}
+.forge-page .song .kicker, .forge-page .offer .kicker { color: var(--lime); }
+.forge-page .song p { max-width: 76ch; }
+.forge-page .switches button { font: 760 .95rem/1.35 var(--sans); min-height: 44px; border-radius: .75rem; }
+.forge-page .switches button[aria-pressed=true] { background: var(--lime); }
+.forge-page .screenwall a { background: #0d0d1c; border-color: #8267b89c; }
+.forge-page .screenwall img { border-radius: .55rem; }
+.forge-page .cards { margin-top: 1.6rem; }
+.forge-page .cards article { background: #0f0f1c; border-color: var(--line); border-radius: 1.18rem; }
+.forge-page .cards span { color: var(--lime); font: 800 .78rem/1.45 var(--sans); }
+.forge-page .offer h2 { font-size: clamp(2.5rem, 4.5vw, 4.85rem); }
+.forge-page .offer small { display: block; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.forge-page .offer > p { max-width: 62ch; margin-bottom: 0; }
+.forge-page #sf-signup input:not([type=checkbox]) {
+  min-width: 0; color: var(--paper); background: #070710ba; border: 1px solid #b19cdb80; min-height: 48px;
+}
+#sf-signup { color: var(--paper); }
+#sf-signup :is(label, input, button) { min-width: 0; }
+#sf-signup .sf-opt { align-items: flex-start; color: #d4d4e4; }
+#sf-signup input[type=checkbox] { accent-color: var(--lime); min-width: 1.15rem; height: 1.15rem; margin: .27em 0 0; }
+#sf-signup #sf-feedback { margin: 0; }
+#sf-signup button:disabled { cursor: progress; }
+.forge-page .faq details { border-color: var(--line); }
+.forge-page .faq details p { max-width: 76ch; margin: 0; }
+.forge-page .faq details[open] summary { color: var(--lime); }
+
+@media (min-width: 1000px) {
+  .forge-page .offer {
+    display: grid;
+    grid-template-columns: 1fr 1.02fr;
+    gap: .3rem 6%;
+    align-items: center;
+  }
+  .forge-page .offer > :is(.kicker, h2, p, small, noscript) { grid-column: 1; }
+  .forge-page .offer .kicker { align-self: end; }
+  .forge-page .offer h2 { margin: .1em 0; }
+  .forge-page .offer > p { margin-top: .5em; }
+  .forge-page .offer small { align-self: start; margin-top: 1em; }
+  #sf-signup { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+}
+@media (max-width: 1180px) {
+  :root { --wrap: 90%; }
+  .ls-row { flex-direction: column; gap: .65rem; text-align: center; }
+  .ls-row nav { justify-content: center; }
+  .ls-bar nav { gap: 1.23rem; }
+  .ls-brand { font-size: 1.25rem; }
+  .ls-bar .ls-action { padding: .65em 1.05em; }
+  .ls-bar { gap: .8rem; }
+}
+@media (max-width: 970px) {
+  :root { --bar: 65px; scroll-padding-top: 1rem; }
+  .ls-mast { position: relative; }
+  .ls-bar .ls-wide { display: none; }
+  .ls-menu { display: block; }
+  .ls-bar .ls-action { margin-left: auto; }
+  .ls-menu summary {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+    list-style: none;
+  }
+  .ls-menu summary::-webkit-details-marker { display: none; }
+  .ls-menu summary span { display: grid; gap: 6px; }
+  .ls-menu summary span::after, .ls-menu summary span::before {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 4px;
+  }
+  .ls-menu[open] summary span::before { transform: translateY(4px) rotate(45deg); }
+  .ls-menu[open] summary span::after { transform: translateY(-4px) rotate(-45deg); }
+  .ls-bar .ls-menu:not([open]) nav { display: none; }
+  .ls-bar .ls-menu nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0;
+    max-height: calc(100svh - var(--bar));
+    overflow-y: auto;
+    padding: .4rem 5.5% 1rem;
+    background: #090915;
+    box-shadow: 0 24px 50px #0006;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+  .ls-menu nav a, .forge-page .ls-menu nav a:first-child { display: flex; border-top: 1px solid #ffffff18; padding-block: .72rem; }
+  .ls-menu nav a:last-child { color: var(--lime); }
+  .eve-room { grid-template-columns: 1.1fr .9fr; }
+  .forge-page .strip { gap: 1.2rem; }
+  .forge-page .hero { grid-template-columns: 1.1fr 1fr; }
+  .forge-image { aspect-ratio: .85; }
+}
+@media (max-width: 760px) {
+  :root { --wrap: 89%; }
+  .ls-brand { font-size: 1.24rem; }
+  .ls-brand img { width: 41px; }
+  .ls-bar .ls-action { font-size: .82rem; min-height: 40px; }
+  .ls-row .ls-brand img { width: 42px; }
+  .missing-world { display: flex; flex-direction: column; justify-content: center; }
+  .missing-hero { position: static; transform: none; height: min(73vw, 28rem); object-fit: cover; object-position: 99% center; mask-image: linear-gradient(black 73%, transparent); }
+  .missing-copy { padding: 0 0 3rem; margin-top: -1.5rem; text-align: center; }
+  .missing-copy h1 { font-size: clamp(2.1rem, 9.45vw, 4.25rem); }
+  .missing-copy p:not(.kicker) { max-width: 27rem; margin-inline: auto; }
+  .missing-copy .hero-actions { justify-content: center; }
+  .eve-room { display: flex; flex-direction: column-reverse; gap: 2.1rem; justify-content: center; padding-block: 2.4rem; }
+  .eve-orb { width: min(38vw, 11.5rem); }
+  .eve-room h1 { font-size: clamp(3rem, 12vw, 5.5rem); }
+  .eve-copy { width: min(100%, 33rem); text-align: center; }
+  .eve-intro, .eve-summary, .eve-disclosure { text-wrap: balance; }
+  .eve-disclosure { margin-top: 1.1rem; }
+  .eve-alternatives { justify-content: center; }
+  #eve-transcript { text-align: start; }
+  .earlylearn-story h1 { font-size: clamp(2.85rem, 11vw, 4.6rem); }
+  .el-head, .el-details { grid-template-columns: minmax(0, 1fr); }
+  .el-head { gap: 2rem; }
+  .el-head figure { width: min(100%, 30rem); margin: 0 auto; }
+  .forge-page .hero, .forge-page .strip, .forge-page .cards { grid-template-columns: 1fr; }
+  .forge-page .hero { display: flex; flex-direction: column; align-items: stretch; gap: 1.75rem; padding-bottom: 1.65rem; }
+  .forge-image { aspect-ratio: 1.55; }
+  .forge-page h1 { font-size: clamp(2.75rem, 10vw, 4.4rem); }
+  .forge-page .strip { gap: 1.5rem; }
+  .forge-page .toolkit, .forge-page .faq { margin-block: 2.65rem; }
+  .forge-page .switches { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .forge-page .switches button { padding-inline: .5rem; }
+}
+@media (max-width: 530px) {
+  .ls-brand { font-size: clamp(1.08rem, 4.5vw, 1.27rem); gap: 7px; }
+  .ls-brand img { width: 38px; }
+  .ls-bar { gap: 7px; }
+  .ls-menu { margin-right: -8px; }
+  .ls-bar .ls-action { font-size: .76rem; padding: .68em .95em; }
+  .ls-bar .ls-action span { display: none; }
+  .ls-action, .ls-quiet { padding-inline: 1.1em; }
+  .game-legal { padding-bottom: 3rem; }
+  .game-legal h1 { font-size: clamp(2.3rem, 9.7vw, 3.25rem); }
+  .forge-page .offer { padding-inline: 1.1rem; }
+  .forge-page .hero-actions { gap: .8rem; }
+  .forge-page .hero-actions a { font-size: .87rem; }
+  .earlylearn-story .el-button { padding-inline: 1em; }
+}
+@media (max-width: 399px) {
+  .ls-bar .ls-action { display: none; }
+  .forge-page .hero-actions a { width: 100%; justify-content: center; }
+  .missing-copy .hero-actions { gap: .6rem; }
+  .missing-copy .hero-actions a { font-size: .83rem; padding-inline: .95em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  :root { background: white; color-scheme: light; }
+  body.policy-page { display: block; background: white; }
+  .policy-page :is(.ls-mast, .ls-end, .ls-skip) { display: none; }
+  .game-legal { width: 100%; color: black; padding: 0; }
+  .game-legal * { color: black !important; }
+  .game-legal h1 { font-size: 2rem; }
+  .game-legal h2 { break-after: avoid; }
+}

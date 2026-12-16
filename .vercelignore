@@ -21,3 +21,6 @@ test/
 supabase/
 scripts/
 .gitignore
+
+studio-preview/
+images/codex/

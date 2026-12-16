@@ -107,7 +107,8 @@ async function startWebsiteAssistant() {
     privacy.textContent = 'Privacy';
     foot.append(human, ' · ', privacy);
     panel.append(header, log, suggestions, form, foot);
-    document.body.append(actions, panel);
+    (document.querySelector('[data-assistant-slot]') || document.body).append(actions);
+    document.body.append(panel);
 
     const heroTrigger = document.querySelector('[data-assistant-open]');
     const heroStatus = document.querySelector('[data-luna-status]');

@@ -7,3 +7,8 @@ eve-audio/
 .DS_Store
 backend-example.js
 .vercel
+
+studio-preview/
+images/codex/
+studio/world.js
+studio/three-license.txt

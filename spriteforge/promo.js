@@ -1,6 +1,6 @@
 (() => {
     const panel=document.querySelector('#sf-invite'), key='sf-launch-dismissed-v1';
-    if(!panel || location.hash)return;
+    if(!panel || panel.hasAttribute('data-inline') || location.hash)return;
     try{if(Date.now()<Number(localStorage.getItem(key)))return;}catch{}
     const close=()=>{panel.hidden=true;try{localStorage.setItem(key,String(Date.now()+30*86400000));}catch{}};
     setTimeout(()=>{if(!location.hash&&!document.querySelector('dialog[open]')&&document.activeElement===document.body)panel.hidden=false;},5500);
