@@ -19,7 +19,7 @@ test('The homepage has a first-paint illustration and independent playback contr
   assert.match(read('studio/media/film.vtt').toString(),/^WEBVTT/);
   assert.doesNotMatch(page,/noindex|studio-preview/);
   for(const [,url] of page.matchAll(/(?:href|src)="(studio\/(?!world.js)[^"]+)"/g)){
-    assert.ok(statSync(new URL('../'+url,import.meta.url)).size>0,url);
+    assert.ok(statSync(new URL('../'+url.split('?')[0],import.meta.url)).size>0,url);
   }
   const js=read('studio/home.js').toString();
   const games=Array.from(js.matchAll(/\{id:'(\w+)', title:/g),x=>x[1]);
@@ -52,4 +52,24 @@ test('The castle is a self-contained mesh within the web triangle budget',async(
   let tris=0;
   scene.traverse(n=>{if(n.isMesh)tris+=(n.geometry.index||n.geometry.attributes.position).count/3;});
   assert.ok(tris>=10000&&tris<=52000);
+});
+
+test('The gallery includes the actor, kingdom, ghost and coin with local buffers',()=>{
+  const gallery=read('3d-models.html').toString();
+  for(const id of ['codex','kingdom','ghost','coin']){
+    assert.ok(gallery.includes('data-model="'+id+'"'));
+    const dir=['coin','ghost'].includes(id)?'':'showroom/';
+    const bytes=read('studio/models/'+dir+id+'.glb');
+    assert.equal(bytes.readUInt32LE(8),bytes.length);
+    const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+    assert.ok(gltf.buffers.every(b=>!b.uri));
+    assert.ok((gltf.images||[]).every(im=>!im.uri));
+    if(id==='ghost'){
+      assert.ok(gltf.animations?.length);
+      assert.ok(gltf.nodes.some(n=>n.name==='GhostCrown'));
+      assert.ok(gltf.meshes.some(m=>m.primitives.some(p=>p.targets?.length>=3)));
+    }
+  }
+  assert.match(page,/Say hello to the crowned ghost/);
+  assert.match(page,/Pause ghost animation/);
 });

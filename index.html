@@ -60,7 +60,18 @@
         <a href="#home" aria-current="location">Home</a>
         <a href="#games">Games</a>
         <a href="#community">Community</a>
-        <a href="#studio">Studio</a>
+        <details class="studio-menu">
+          <summary>Studio</summary>
+          <div class="studio-shortcuts">
+            <a href="#studio">Inside the studio</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="#contact">Start a project</a>
+            <a href="#studio-support">Studio assistants</a>
+            <a href="3d-models.html#showroom">3D gallery</a>
+          </div>
+        </details>
+        <a href="work.html">Projects</a>
       </nav>
       <a class="channel outline" href="https://www.youtube.com/@lockdownstudios1" target="_blank" rel="noopener" aria-label="Visit Lockdown Studios on YouTube">
         <svg class="tube"><use href="#yt"/></svg><span>YouTube</span><svg class="external"><use href="#out"/></svg>
@@ -107,13 +118,16 @@
         </div>
       </div>
       <div class="shelf" id="shelf"></div>
-      <div id="projects" class="collection"><a href="work.html">All projects</a><a href="world-war-toonz.html">World War Toonz</a><a href="work.html#prototypes">Explore Games in Progress</a></div>
+      <div id="projects" class="collection"><a href="work.html">All projects</a><a href="3d-models.html#showroom">Meet Codex in 3D</a><a href="world-war-toonz.html">World War Toonz</a><a href="work.html#prototypes">Explore Games in Progress</a></div>
       <p id="gallery-status" class="sr" aria-live="polite"></p>
     </section>
     <section id="community" aria-labelledby="pitch-title">
       <div class="wrap community-inner">
         <div class="booth">
           <img src="studio/images/ghost.webp" alt="A tiny crowned ghost takes shape above Codex’s keyboard." width="1536" height="1024" loading="lazy">
+          <div class="hologram" aria-hidden="true"><canvas></canvas></div>
+          <button id="greet" type="button" hidden aria-label="Say hello to the crowned ghost"></button>
+          <button id="pause-ghost" type="button" hidden aria-label="Pause ghost animation"></button>
         </div>
         <div class="pitch">
           <div class="eyebrow"><svg><use href="#bulb"/></svg>Community challenge</div>
@@ -199,7 +213,7 @@
                     <h2 id="luna-launch-title">Meet Luna, the AI personal assistant from the Aura suite.</h2>
                     <p>Tell us what you’d like your personal assistant to help with and ask about the launch special.</p>
                 </div>
-                <div data-assistant-slot></div>
+                <div id="studio-support" data-assistant-slot></div>
                 <div class="hero-actions">
                     <a class="button button-primary" href="index.html?service=Luna&amp;offer=luna-launch#contact">Ask about the Luna launch special ↗</a>
                 </div>
@@ -215,7 +229,7 @@
         <div class="sf-links"><a class="btn outline" href="/spriteforge/studio">Explore SpriteForge <svg><use href="#arrow"/></svg></a>
         <a href="/spriteforge/studio#preorder">Join the pre-order list</a></div>
       </aside>
-      <div id="process" class="collection"><a href="about.html">How we work</a><a href="services.html">Our services</a><a href="websites-apps.html#pricing">Website pricing</a><a href="3d-models.html">3D gallery</a></div>
+      <div id="process" class="collection"><a href="about.html">How we work</a><a href="services.html">Our services</a><a href="websites-apps.html#pricing">Website pricing</a><a href="3d-models.html#showroom">3D gallery</a></div>
     </div>
         <section class="section" id="contact">
             <div class="container contact-panel">
@@ -320,9 +334,9 @@
       <h2 id="film-title">The Dream Machine</h2>
       <button autofocus class="round outline close" aria-label="Close film"><svg><use href="#close"/></svg></button>
     </div>
-    <video preload="none" playsinline controls id="film" src="studio/media/film.mp4" aria-label="The Dream Machine short film"><track kind="captions" srclang="en" label="English" src="studio/media/film.vtt"></video>
+    <video preload="none" playsinline controls id="film" src="studio/media/film.mp4?v=4d156a1a" aria-label="The Dream Machine short film"><track kind="captions" srclang="en" label="English" src="studio/media/film.vtt"></video>
     <div class="modal-foot">
-      <a class="inline" href="https://youtu.be/fyEs_kvPH4o" target="_blank" rel="noopener"><svg class="tube"><use href="#yt"/></svg>Watch on YouTube <svg><use href="#out"/></svg></a>
+      <a class="inline" href="https://youtu.be/fyEs_kvPH4o" target="_blank" rel="noopener"><svg class="tube"><use href="#yt"/></svg>Original on YouTube <svg><use href="#out"/></svg></a>
       <a class="inline" href="#community">Pitch a game <svg><use href="#arrow"/></svg></a>
     </div>
   </dialog>

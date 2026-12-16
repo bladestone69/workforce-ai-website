@@ -360,3 +360,44 @@ dialog[open]{animation:enter .22s ease-out}
   .cosmos{background-position:50% 35%}
 }
 @media(prefers-reduced-motion:reduce){.cosmos{transition:none}}
+
+.booth { overflow:hidden }
+.booth .hologram,.hologram canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.booth .hologram{background-size:cover;background-position:54% center;mask-image:linear-gradient(0deg,transparent,black 14%,black 86%,transparent);opacity:0;transition:opacity .55s}
+.booth img{transition:opacity .48s}
+.booth.awake img{opacity:0}
+@media(min-width:761px){.booth.awake{mask-image:linear-gradient(90deg,transparent,black 12%,black 79%,transparent 99%)}}
+.booth.awake .hologram{opacity:1}
+#greet{position:absolute;border-radius:50%;cursor:pointer}
+#greet:focus-visible{outline:2px solid var(--lime)}
+#pause-ghost{display:grid;position:absolute;bottom:14%;right:22%;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff40;background:#06071bc4;backdrop-filter:blur(12px)}
+#pause-ghost:hover{border-color:white}
+#pause-ghost svg{width:17px;height:17px}
+@media(max-width:760px){
+ .booth .hologram{mask-image:linear-gradient(0deg,transparent,black 22%)}
+ #pause-ghost{bottom:12%;right:7%}
+}
+@media(min-width:600px) and (max-width:760px) and (orientation:landscape){
+ .booth .hologram{background-position:55% center}
+ #pause-ghost{right:17%}
+}
+
+/* The same Studio disclosure is available beside Projects on the secondary pages. */
+.studio-menu { position:relative; color:#d6d6e4; font-weight:750 }
+.studio-menu summary{display:flex;align-items:center;gap:.6em;cursor:pointer;list-style:none}
+.studio-menu summary::-webkit-details-marker{display:none}
+.studio-menu summary:after{content:'';height:.48em;width:.48em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.studio-menu summary:hover,.studio-menu[open] summary,.studio-menu.current summary{color:var(--lime)}
+.studio-menu[open] summary:after{transform:translateY(1px) rotate(225deg)}
+.studio-shortcuts{display:grid;gap:2px;position:absolute;min-width:218px;left:-24px;top:calc(100% + 17px);background:#0e0e20;border:1px solid var(--line);padding:9px;border-radius:16px;box-shadow:0 20px 48px #0009}
+.studio-shortcuts a{font-size:14px;display:block;padding:10px 12px;border-radius:9px}
+.studio-shortcuts a:hover{background:#ffffff0f}
+.studio-shortcuts a[aria-current]:after{display:none}
+@media(min-width:761px){#nav{margin-right:0;gap:clamp(20px,2.45vw,50px)}}
+@media(min-width:761px) and (max-width:980px){#nav{gap:1.65vw;font-size:13px}.channel .external{display:none}}
+@media(max-width:760px){
+  nav.open{max-height:calc(100dvh - var(--bar));overflow:auto}
+  .studio-menu summary{padding:13px 0;border-top:1px solid #ffffff12;font-size:16px;justify-content:space-between}
+  .studio-shortcuts{position:static;box-shadow:none;margin-bottom:9px}
+  .studio-shortcuts a{border:0}
+}

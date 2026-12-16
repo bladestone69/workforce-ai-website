@@ -22,15 +22,28 @@ function toggleMenu(open) {
   navigation.classList.toggle('open',open);
 }
 menu.onclick = () => toggleMenu(!navigation.classList.contains('open'));
-document.addEventListener('click', event => { if (!menu.contains(event.target)) toggleMenu(false); });
+const studioMenu = document.querySelector('.studio-menu');
+document.addEventListener('click', event => {
+  if (!studioMenu.contains(event.target) || event.target.closest('a')) studioMenu.open = false;
+  if (!menu.contains(event.target) && !event.target.closest('summary')) toggleMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!studioMenu.contains(event.target)) studioMenu.open = false;
+});
 document.addEventListener('keydown', event => {
+  if(event.key==='Escape' && studioMenu.open) {
+    studioMenu.open=false;
+    studioMenu.querySelector('summary').focus();
+    return;
+  }
   if(event.key==='Escape' && navigation.classList.contains('open')) {toggleMenu(false); menu.focus();}
 });
-const tabs = $$('#nav a');
+const tabs = $('#nav > a[href^="#"], #nav a[href="#studio"]');
 function markSection() {
   const current = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
     ? tabs.at(-1)
     : tabs.filter(a => $(a.hash).getBoundingClientRect().top <= innerHeight * .36).at(-1) || tabs[0];
+  studioMenu.classList.toggle('current',current.hash==='#studio');
   tabs.forEach(link => {
     if (current === link) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');

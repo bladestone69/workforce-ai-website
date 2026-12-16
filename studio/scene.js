@@ -103,7 +103,7 @@ export async function mountWorld(){
   player.setTime(0);
   const head=actorRoot.getObjectByName('mixamorigHead');
   const island=new T.Group();
-  island.position.set(-.438,.898,.24);island.rotation.x=.20;
+  island.position.set(-.443,.925,.24);island.rotation.x=.20;
   island.add(isle.scene);scene.add(island);
   const box=new T.Box3().setFromObject(isle.scene);
   const unit=.24/box.getSize(new T.Vector3()).x;
@@ -198,7 +198,7 @@ export async function mountWorld(){
     const s=stage.getBoundingClientRect(),a=area.getBoundingClientRect();
     Object.assign(spin.style,{
       left:(a.left-s.left+w*(.5+(-.438-cx-.146)/width))+'px',
-      top:(a.top-s.top+h*(.5+(cy-.902-.16)/height))+'px',
+      top:(a.top-s.top+h*(.5+(cy-.925-.16)/height))+'px',
       width:w*.292/width+'px',height:h*.32/height+'px'
     });
     if(!playing || !onScreen)renderer.render(scene,camera);
@@ -232,7 +232,7 @@ export async function mountWorld(){
     }
     if(mouth)mouth.getWorldPosition(smile.position);
     cascade(t);
-    island.position.y=.902+.009*Math.sin(t*1.8)+pulse*.035;
+    island.position.y=.925+.009*Math.sin(t*1.8)+pulse*.035;
     island.rotation.y=-.105+.26*Math.sin(t*.57)+look.x*.23+u*u*(3-2*u)*tau;
     island.rotation.z=.023*Math.sin(t*1.3);
     balloon.position.set(-.524+.016*Math.sin(t*.49),1.056+.014*Math.sin(t*1.02)+pulse*.025,.215+.084*Math.cos(t*.49));
@@ -274,4 +274,171 @@ export async function mountWorld(){
   canvas.addEventListener('webglcontextrestored',()=>{ok=true;controls();refresh();area.classList.add('live')});
   refresh();controls();
   if(ok)area.classList.add('live');
+  const booth=document.querySelector('.booth');
+  if(booth){
+    const lazy=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      lazy.disconnect();
+      mountBooth(booth).catch(err=>console.warn('Booth illustration active',err));
+    },{rootMargin:'350px'});
+    lazy.observe(booth);
+  }
+}
+
+// Align the virtual lens to the same 1536x1024 plate on every breakpoint.
+// One unit of world space is 124 design pixels at the center of the hologram.
+async function mountBooth(frame) {
+  const canvas=frame.querySelector('canvas'),button=frame.querySelector('#greet');
+  const stage=frame.querySelector('.hologram');
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
+  if(!context)return;
+  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
+  renderer.setClearColor(0,0);
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.1;
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-6,6,4,-4,.1,32);
+  const loader=new GLTFLoader(),plate=new Image();
+  plate.src=new URL('./images/booth.webp',import.meta.url).href;
+  const [ghost,token]=await Promise.all([
+    loader.loadAsync(new URL('./models/ghost.glb',import.meta.url).href),
+    loader.loadAsync(new URL('./models/coin.glb',import.meta.url).href),plate.decode()
+  ]);
+  if(renderer.extensions.has('EXT_color_buffer_float'))scene.environment=studioLights(renderer);
+  stage.style.backgroundImage='url("'+plate.src+'")';
+  scene.add(new T.HemisphereLight(0xfffaff,0xbd50ff,1.44));
+  for(const [color,i,x,y,z] of [[0xffe598,3.2,-3,5,2],[0xff8412,3,2,-3,1],[0xfdceff,5,1,1,-3],[0xfff6cc,1.2,2,1,4]]){
+    const light=new T.DirectionalLight(color,i);light.position.set(x,y,z);scene.add(light);
+  }
+  const mixer=new T.AnimationMixer(ghost.scene);
+  mixer.clipAction(ghost.animations[0]).play();
+  const spirit=ghost.scene;
+  scene.add(spirit);
+  // Fresnel emission on the curved grid follows the moving arms and the rippling hem.
+  spirit.traverse(part=>{
+    const m=part.material;
+    if(!m || !m.name.endsWith('Lattice'))return;
+    m.metalness=0;m.roughness=.72;
+    m.color.multiplyScalar(.17);m.emissiveIntensity=1.09;
+    m.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',[
+        'float edge = 1.0 - saturate(dot(normalize(normal),normalize(vViewPosition)));',
+        'outgoingLight += vec3(0.,.42,1.)*pow(edge,2.6)*2.5+vec3(.2,1.,1.)*pow(edge,9.)*6.;',
+        '#include <opaque_fragment>'
+      ].join('\n'));
+    };
+  });
+  const glowMap=haloTexture();
+  function lightDot(parent,color,w,alpha,x,y,z){
+    const glow=new T.Sprite(new T.SpriteMaterial({map:glowMap,color,blending:T.AdditiveBlending,opacity:alpha,transparent:true,toneMapped:false,depthWrite:false}));
+    glow.position.set(x,y,z);glow.scale.setScalar(w);parent.add(glow);return glow;
+  }
+  for(const id of ['GhostEyeL','GhostEyeR']){
+    const eye=spirit.getObjectByName(id);
+    if(eye)lightDot(eye,0x0dfcff,.87,.88,0,0,.115);
+  }
+  lightDot(spirit,0x159bff,5.45,.87,0,0,-.92);
+  lightDot(scene,0x00ccff,1.7,.96,-.59,-2.37,0);
+  const gold=Array.from({length:3},(_,i)=>{
+    const coin=token.scene.clone(true);
+    lightDot(coin,0xffad29,1.24,.82,0,0,-.035);
+    scene.add(coin);
+    return coin;
+  });
+  const tau=2*Math.PI;
+  const orbit=(angle,v,radius=1)=>{
+    const x=Math.cos(angle),z=Math.sin(angle);
+    return v.set(1.83*x*radius,-.26-.73*z-.31*x,1.59*z);
+  };
+  const orbitPoints=Array.from({length:120},(_,i)=>orbit(tau*i/120,new T.Vector3()));
+  const rim=new T.CatmullRomCurve3(orbitPoints,true);
+  const path=[[-.62,-2.47,0],[-.28,-2.14,.15],[.42,-1.83,.02],[.85,-1.46,-.52],[.32,-1.21,-.58],[-.31,-1.30,.16],[-.56,-1.19,.43],[.12,-.96,.01]];
+  const curl=new T.CatmullRomCurve3(path.map(p=>new T.Vector3(...p)));
+  function ribbon(curve,colour,closed){
+    for(const [w,a] of [[.005,.89],[.021,.16],[.055,.055]]){
+      const obj=new T.Mesh(new T.TubeGeometry(curve,126,w,5,closed),new T.MeshBasicMaterial({color:colour,transparent:true,opacity:a,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));
+      scene.add(obj);
+    }
+  }
+  ribbon(rim,0xffb544,true);ribbon(curl,0x4bcdff,false);
+  const s=new T.BufferGeometry(),count=303,positions=new Float32Array(count*3),shades=new Float32Array(count*3);
+  const attr=new T.BufferAttribute(positions,3).setUsage(T.DynamicDrawUsage);s.setAttribute('position',attr);
+  const rand=Array.from({length:count},(_,i)=>{
+    new T.Color(i<150?0xffcc63:i%2?0x2eeaff:0xbe87ff).toArray(shades,i*3);
+    return new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5);
+  });
+  s.setAttribute('color',new T.BufferAttribute(shades,3));
+  const sparks=new T.Points(s,new T.PointsMaterial({map:glowMap,vertexColors:true,size:5.6,sizeAttenuation:false,depthWrite:false,blending:T.AdditiveBlending,transparent:true,toneMapped:false}));
+  sparks.frustumCulled=false;scene.add(sparks);
+  let active=true,onScreen=false,raf=0,last=0,t=0,celebrate=-5,ok=true,tilt=0,goal=0;
+  const v=new T.Vector3();
+  function resize(){
+    const w=frame.clientWidth,h=frame.clientHeight;
+    if(!w||!h)return;
+    const scale=Math.max(w/1536,h/1024);
+    const ox=(w-1536*scale)*parseFloat(getComputedStyle(frame.querySelector('img')).objectPosition)/100,oy=(h-1024*scale)*.5;
+    const gx=ox+1000*scale,gy=oy+369*scale,px=124*scale;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(1250000/(w*h))));
+    renderer.setSize(w,h,false);
+    camera.left=-gx/px;camera.right=(w-gx)/px;camera.top=gy/px;camera.bottom=(gy-h)/px;
+    camera.position.z=12;camera.updateProjectionMatrix();
+    Object.assign(button.style,{left:gx-px*1.6+'px',top:gy-px*1.75+'px',width:3.2*px+'px',height:3*px+'px'});
+    if(!active)renderer.render(scene,camera);
+  }
+  function animate(now){
+    if(!ok||document.hidden||!active||!onScreen||document.querySelector('dialog[open]'))return;
+    raf=requestAnimationFrame(animate);
+    if(last&&now-last<1000/40-1)return;
+    const dt=last?Math.min((now-last)*.001,.06):.016;
+    last=now;t+=dt;
+    const u=Math.min(1,(t-celebrate)/1.4),jump=Math.sin(Math.PI*u)**2,ease=u*u*(3-2*u);
+    mixer.update(dt*(1+.8*jump));
+    tilt+=(goal-tilt)*(1-Math.exp(-dt*5.5));
+    spirit.rotation.y=-.16+.078*Math.sin(t*.97)+tilt*.3;
+    spirit.rotation.z=.07+.045*Math.cos(t*1.8)+.19*jump;
+    spirit.position.y=.046*Math.sin(t*2)+.22*jump;
+    const phase=t*.51+tau*ease;
+    for(let i=0;i<3;i++){
+      const coin=gold[i],angle=phase+tau*i/3;
+      orbit(angle,coin.position,1+.055*jump);
+      coin.rotation.set(-.37+.38*Math.cos(angle),.54*Math.sin(angle)+Math.PI*2*Math.pow(.5+.5*Math.cos(.98*t+i*2),5)+tau*ease,.29+.23*Math.cos(t+i));
+    }
+    for(let i=0;i<count;i++){
+      if(i<150){
+        orbit(tau*i/150+phase,v).addScaledVector(rand[i],.16+.06*Math.sin(i+t));
+      }else if(i<260){
+        curl.getPoint((i*.61803+t*.52)%1,v).addScaledVector(rand[i],.16+.2*Math.sin(i+t*2)**2);
+      }else {
+        v.copy(rand[i]).multiplyScalar(4.1+1.5*jump);
+        v.y+=.17*Math.sin(i+t*2);
+      }
+      v.toArray(positions,i*3);
+    }
+    attr.needsUpdate=true;
+    renderer.render(scene,camera);
+    frame.classList.add('awake');
+  }
+  const pause=frame.querySelector('#pause-ghost');
+  function refresh(){
+    cancelAnimationFrame(raf);last=0;
+    pause.hidden=!ok;button.hidden=!ok||!active;
+    pause.title=active?'Pause ghost animation':'Play ghost animation';
+    pause.setAttribute('aria-label',pause.title);
+    pause.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="'+(active?'M6 4h4v16H6zm8 0h4v16h-4z':'M5 3v18l16-9z')+'"/></svg>';
+    animate(performance.now());
+  }
+  const wave=()=>{if(t-celebrate>1.4)celebrate=t;};
+  button.onclick=wave;
+  button.onpointermove=e=>{goal=(e.offsetX/button.clientWidth-.5)*2;};
+  button.onpointerleave=()=>{goal=0};
+  pause.onclick=()=>{active=!active;refresh()};
+  for(const selector of ['#remix','#copy-btn'])document.querySelector(selector).addEventListener('click',wave);
+  document.querySelector('#idea').addEventListener('input',e=>{if(e.target.value.length===1)wave()});
+  resize();
+  new ResizeObserver(resize).observe(frame);
+  new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;refresh()}).observe(frame);
+  document.addEventListener('visibilitychange',refresh);
+  document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',refresh));
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches){active=false;refresh()}});
+  canvas.addEventListener('webglcontextlost',()=>{ok=false;frame.classList.remove('awake');refresh()});
+  canvas.addEventListener('webglcontextrestored',()=>{ok=true;refresh()});
 }
