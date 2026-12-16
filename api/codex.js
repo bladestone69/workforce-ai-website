@@ -1,4 +1,5 @@
 import {rateLimit,requireJson,requireMethod,requireSameOrigin,setApiSecurityHeaders} from './_security.js';
+import {getVercelOidcToken} from '@vercel/oidc';
 import {lines, guard, localChoice} from '../studio/answers.js';
 
 // The model can choose a public recording. It has no tools, retrieval, form access or free-text output.
@@ -22,7 +23,10 @@ export default async function handler(req, res) {
   const question=q.trim();
   const restricted=guard(question);
   if(restricted) return res.status(200).json({id:restricted});
-  const token=process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
+  let token=process.env.AI_GATEWAY_API_KEY;
+  if (!token && process.env.VERCEL) {
+    try { token=await getVercelOidcToken(); } catch { console.warn('Studio guide identity unavailable'); }
+  }
   if(token && process.env.CODEX_GUIDE_DISABLED!=='true'){
     try {
       const r=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{
@@ -44,9 +48,11 @@ export default async function handler(req, res) {
           return res.status(200).json({id:result.id,guided:true});
         }
       }else{
-        console.warn('Studio guide using local routing',r.status);
+        const code=(await r.json().catch(()=>({})))?.error?.code;
+        const known=['customer_verification_required','insufficient_credits','rate_limit_exceeded','invalid_request_error','model_not_found'];
+        console.warn('Studio guide using local routing',r.status,known.includes(code)?code:'unavailable');
       }
-    } catch { /* No visitor question, raw model content or credentials enter our logs. */ }
+    } catch (error) { console.warn('Studio guide fallback', error?.name==='TimeoutError'?'timeout':'unavailable'); }
   }
   return res.status(200).json({id:localChoice(question)});
 }

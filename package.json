@@ -13,6 +13,7 @@
     "@alexanderolsen/libsamplerate-js": "2.1.2",
     "@elevenlabs/client": "1.37.1",
     "@vercel/blob": "^2.8.0",
+    "@vercel/oidc": "6.0.1",
     "nodemailer": "^10.0.10",
     "three": "0.180.0"
   },

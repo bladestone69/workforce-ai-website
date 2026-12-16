@@ -38,7 +38,7 @@ document.addEventListener('keydown', event => {
   }
   if(event.key==='Escape' && navigation.classList.contains('open')) {toggleMenu(false); menu.focus();}
 });
-const tabs = $('#nav > a[href^="#"], #nav a[href="#studio"]');
+const tabs = $$('#nav > a[href^="#"], #nav a[href="#studio"]');
 function markSection() {
   const current = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
     ? tabs.at(-1)
