@@ -1,0 +1,58 @@
+/* Pocket-Ferri shares the studio masthead and type with the games portfolio. */
+#main-content.ferri {
+  --aqua: #79e8e1;
+  --game-tone: 74, 205, 201;
+  background: radial-gradient(ellipse 48% 32% at 77% 13%, #08556366, transparent), var(--glow);
+}
+.ferri .portfolio-hero { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: clamp(2.5rem,5.6vw,6rem); gap: 4%; }
+#main-content.ferri .portfolio-back { font-size: .9rem; margin: 0 0 clamp(1rem,2vw,2rem); text-decoration: none; }
+#main-content.ferri .pf-platforms { font-size: clamp(.8rem,1.15vw,1.03rem); font-weight: 800; letter-spacing: .065em; color: var(--aqua); }
+.pf-platforms span { padding-inline: .45em; }
+#main-content.ferri h1 { font-size: clamp(3.2rem,7.55vw,7.75rem); margin: .12em 0 .19em; overflow-wrap: normal; }
+#main-content.ferri .portfolio-tagline { color: var(--text); font-size: clamp(1.18rem,1.8vw,1.85rem); font-weight: 800; line-height: 1.26; letter-spacing: -.03em; }
+#main-content.ferri .pf-intro { max-width: 46ch; margin-top: 1em; font-size: clamp(1rem,1.3vw,1.25rem); }
+.pf-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.55rem; }
+#main-content.ferri .pf-offline, #main-content.ferri .pf-caption { color: var(--text-muted); font-size: .92rem; margin-top: 1rem; }
+.pf-devices { width: min(100%, 40rem); justify-self: center; position: relative; aspect-ratio: 1.03; isolation: isolate; }
+.pf-devices img {
+  position: absolute; height: auto; background: #0a101d; border: 2px solid #87919b;
+  box-shadow: inset 0 0 0 3px #02070e, 0 18px 44px #0009;
+}
+.pf-tablet { width: 70%; left: 2%; top: 0; padding: 1.65%; border-radius: 7% / 5.4%; transform: rotate(-3deg); }
+.pf-phone { width: 33.5%; right: 2%; bottom: 1%; padding: 1%; border-radius: 13% / 6.3%; transform: rotate(4deg); }
+.pf-guide, .pf-help { border-top: 1px solid var(--line); padding-block: clamp(2.3rem,4.4vw,4.8rem); }
+.pf-heading, .pf-help { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: 6%; }
+.pf-heading { align-items: center; margin-bottom: 2rem; }
+.pf-heading p, .pf-help p { max-width: 52ch; color: var(--text-soft); }
+.pf-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.9rem,2.2vw,2.4rem); }
+#main-content.ferri .portfolio-image { padding: 0; background: none; box-shadow: none; border: none; }
+.ferri .portfolio-image img { width: 100%; height: auto; max-height: none; border-radius: 1.15rem; }
+#main-content.ferri figcaption { padding: 1.15rem 0 0; color: var(--text-soft); font-size: clamp(.94rem,1.1vw,1.08rem); line-height: 1.58; }
+.ferri figcaption strong { display: block; color: var(--text); font-size: 1.35em; line-height: 1.25; margin-bottom: .43em; }
+#main-content.ferri .pf-caption { margin-top: 1.65rem; }
+.pf-help p { margin-top: 1rem; }
+.pf-help h3 { color: var(--aqua); font-size: 1.35rem; }
+.pf-help strong { color: var(--text); }
+.pf-help .pf-links { column-gap: 1.45rem; }
+.pf-help a { color: var(--lime); text-underline-offset: .23em; text-decoration: underline; }
+.pf-film { margin: auto; padding: 0; border: none; background: #080919; border-radius: 1.1rem; max-width: 92vw; max-height: 96dvh; }
+.pf-film::backdrop { background-color: #030512df; }
+.pf-film video { width: min(91vw,49vh,49dvh,35rem); height: auto; display: block; }
+.pf-film button { background: transparent; border: none; color: white; padding: .65rem 1.15rem; display: block; margin-left: auto; font: 700 1rem var(--font-body); cursor: pointer; }
+.pf-film button span { font-size: 1.35em; padding-left: .25em; }
+@media (max-width: 860px) {
+  .ferri .portfolio-hero, .pf-heading, .pf-help { grid-template-columns: minmax(0,1fr); gap: 1.7rem; }
+  .ferri .portfolio-hero { padding-top: 1.15rem; gap: 2.2rem; }
+  .pf-devices { width: min(96%,29rem); }
+  #main-content.ferri h1 { font-size: min(14.5vw,5.9rem); }
+  .pf-heading { gap: .75rem; }
+  .pf-heading p, .pf-help p, #main-content.ferri .pf-intro { max-width: 65ch; }
+}
+@media (max-width: 650px) {
+  .pf-steps { grid-template-columns: 1fr; gap: 1.65rem; }
+  #main-content.ferri .portfolio-image { display: grid; grid-template-columns: 40% minmax(0,1fr); gap: 5%; align-items: center; }
+  #main-content.ferri figcaption { padding: 0; }
+  .ferri .portfolio-image img { border-radius: .8rem; }
+  #main-content.ferri .button:not(.button-small) { padding-inline: .95em; }
+  .pf-links { gap: .6rem; }
+}

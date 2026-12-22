@@ -23,8 +23,14 @@ test('home leads to the nine clearly marked development cards, while released an
    assert.match(page, new RegExp(`rel="canonical" href="https://www\\.lockdownstudios\\.com/${slug}"`));
    assert.equal((page.match(/<h1\b/g) ?? []).length,1);
    assert.match(page, /href="work\.html#prototypes"/);
-   assert.match(page,/class="portfolio-badge">Work in Progress/);
-   assert.match(page,/There is no public build or download on this page\./);
+   if (slug === 'pocket-ferri') {
+     assert.match(page, /Have a playtest invitation/);
+     assert.match(page, /TestFlight/);
+     assert.match(page, /Google Play testing link/);
+   } else {
+     assert.match(page,/class="portfolio-badge">Work in Progress/);
+     assert.match(page,/There is no public build or download on this page\./);
+   }
    assert.doesNotMatch(page, /https?:\/\/[^" ]+\.apk|\.unitypackage|sandbox:|codex:\/\/|file:\/\/|download="/i);
  }
 });
@@ -72,4 +78,18 @@ test('showcase pictures, exact advisor link and Pocket-Ferri gallery', () => {
    assert.equal(jpeg.includes(Buffer.from('Exif\0\0')),false);
  }
  assert.match(page,/20 ferries, earned 870 tips and finished with three stars/);
+});
+
+test('Pocket-Ferri marketing page covers both stores with real gameplay and support', () => {
+ const page = read('pocket-ferri.html');
+ assert.match(page, /<title>Pocket-Ferri for iOS and Android/);
+ assert.match(page, /iPhone, iPad and Android/);
+ assert.match(page, /href="\/pocket-ferri-privacy"/);
+ assert.match(page, /href="mailto:lockdownstudio021@gmail\.com/);
+ assert.match(read('work.html'), /href="pocket-ferri\.html"[^]*?iOS &amp; Android/);
+ assert.match(read('sitemap.xml'), /<loc>https:\/\/www\.lockdownstudios\.com\/pocket-ferri<\/loc>/);
+ for (const asset of ['images/studio/portfolio/pocket-ferri-iphone.webp', 'images/studio/portfolio/pocket-ferri-ipad.webp', 'studio/media/ferri.mp4', 'studio/pocket-ferri.css']) {
+   assert.ok(page.includes('/'+asset));
+   assert.ok(readFileSync(new URL(asset, root)).length > 0);
+ }
 });
