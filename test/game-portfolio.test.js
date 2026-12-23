@@ -69,7 +69,10 @@ test('showcase pictures, exact advisor link and Pocket-Ferri gallery', () => {
  for(const [,src] of pictures) assert.ok(readFileSync(new URL(src,root)).length>0,src);
  const zombie=section.split('href="zombie-city.html"')[1].split('</a>')[0];
  assert.doesNotMatch(zombie,/<img/);
- assert.match(section,/IN DEVELOPMENT \/ PROJECT ART/);
+ assert.match(section,/Android · Submitted for production review<\/span><h3>Pop It Up!<\/h3>/);
+ assert.match(section,/Coming soon on Android<\/span><h3>Night Override<\/h3>/);
+ assert.match(section,/Android submitted for review · Coming to iPhone and iPad<\/span>/);
+ assert.ok(w.includes('https://play.google.com/store/apps/details?id=com.lockdownstudios.mergelab'));
  for(const name of ['pocket-ferri','pocket-ferri-dock','pocket-ferri-postcard']){
    assert.match(page,new RegExp('/'+name+'\\.jpg'));
    const jpeg=readFileSync(new URL('images/studio/portfolio/'+name+'.jpg',root));
